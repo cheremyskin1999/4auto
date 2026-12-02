@@ -384,6 +384,7 @@ html.light .vidJump{color:#8a6a2e}
 @media(max-width:900px){.stKpi{grid-template-columns:1fr 1fr}.stGrid{grid-template-columns:1fr}.stChart{height:130px;gap:2px}}
 html.light .stTrack{background:#ece8e0}html.light .curMenu{background:#fff}
 .shB.pdf{width:auto;padding:0 12px;gap:6px;display:inline-flex;align-items:center;font-weight:800;font-size:12.5px;color:var(--gold2)}.shB.pdf:hover{border-color:var(--gold);background:rgba(201,161,90,.1)}
+.stickyCol{position:sticky;top:110px}@media(max-width:900px){.stickyCol{position:static}}
 .mapLbl{position:absolute;left:50%;top:calc(45% + 22px);transform:translateX(-50%);z-index:3;pointer-events:none;text-align:center;padding:8px 16px 9px;border-radius:12px;background:rgba(16,16,19,.82);backdrop-filter:blur(6px);border:1px solid rgba(201,161,90,.45);box-shadow:0 10px 30px -10px rgba(0,0,0,.7);white-space:nowrap;animation:mapLblIn .9s cubic-bezier(.2,.8,.2,1) .3s both,mapLblFloat 3.2s ease-in-out 1.2s infinite}
 .mapLbl b{display:block;font:700 15px Unbounded,sans-serif;letter-spacing:.02em;background:linear-gradient(90deg,var(--gold),#fff3d6 45%,var(--gold2) 55%,var(--gold));background-size:220% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:mapLblShine 3.5s linear infinite}
 .mapLbl small{display:block;margin-top:2px;font-size:11px;color:#a9a7ab;letter-spacing:.04em}
@@ -1384,7 +1385,7 @@ html.light .bigYears b{-webkit-text-stroke-color:#9a6a1e}
 
   <section>
     <div class="wrap two" style="align-items:start">
-      <div class="reveal" style="position:sticky;top:110px"><div class="kicker">03 · Процес</div><h2>Як проходить<br><em>співпраця</em></h2><p class="lead" style="margin-top:18px">Шість зрозумілих кроків — на кожному ви знаєте, що відбувається з вашим авто.</p></div>
+      <div class="reveal stickyCol"><div class="kicker">03 · Процес</div><h2>Як проходить<br><em>співпраця</em></h2><p class="lead" style="margin-top:18px">Шість зрозумілих кроків — на кожному ви знаєте, що відбувається з вашим авто.</p></div>
       <div class="timeline" id="stepsLine"><div class="tl reveal"><b>01</b><div><h3>Узгоджуємо запит</h3><p>Бюджет, марка, рік, пробіг, комплектація — фіксуємо, що саме ви шукаєте.</p></div></div><div class="tl reveal"><b>02</b><div><h3>Підписуємо договір</h3><p>Усі умови, вартість послуг і терміни записані до початку роботи.</p></div></div><div class="tl reveal"><b>03</b><div><h3>Перевіряємо історію</h3><p>VIN-звіти, сервісні записи, аналіз документів — відсіюємо проблемні авто.</p></div></div><div class="tl reveal"><b>04</b><div><h3>Оглядаємо наживо</h3><p>За потреби — виїзд до авто: діагностика, товщиномір, тест-драйв.</p></div></div><div class="tl reveal"><b>05</b><div><h3>Купуємо й доставляємо</h3><p>Викуп, оформлення експорту, логістика та страхування до України.</p></div></div><div class="tl reveal"><b>06</b><div><h3>Передаємо ключі</h3><p>Розмитнення, сертифікація, облік у ТСЦ — і авто ваше.</p></div></div></div>
     </div>
   </section>
@@ -2161,7 +2162,7 @@ function renderSvc(k){const s=SVC[k];if(!s)return false;
   <section><div class="wrap"><div class="secHead reveal"><div><div class="kicker">Що входить</div><h2>Що ви отримуєте</h2></div></div>
     <ul class="svIncl">${s.incl.map((t,i)=>`<li class="reveal"><i>${String(i+1).padStart(2,'0')}</i>${t}</li>`).join('')}</ul></div></section>
   <section class="alt"><div class="wrap two" style="align-items:start">
-    <div class="reveal" style="position:sticky;top:110px"><div class="kicker">${s.proc.length} етапів</div><h2>Як проходить<br><em>купівля</em></h2><p class="lead" style="margin-top:18px">На кожному етапі ви знаєте, що відбувається з вашим авто.</p></div>
+    <div class="reveal stickyCol"><div class="kicker">${s.proc.length} етапів</div><h2>Як проходить<br><em>купівля</em></h2><p class="lead" style="margin-top:18px">На кожному етапі ви знаєте, що відбувається з вашим авто.</p></div>
     <div class="timeline">${s.proc.map((p,i)=>`<div class="tl reveal"><b>${String(i+1).padStart(2,'0')}</b><div><h3>${p[0]}</h3><p>${p[1]}</p></div></div>`).join('')}</div></div></section>
   <section><div class="wrap"><div class="secHead reveal"><div><div class="kicker">Вартість</div><h2>Оплати та вартість послуг</h2><p class="svP" style="margin-top:12px">Розписуємо бюджет наперед: послуга, доставка, митні платежі та можливі додаткові витрати.</p></div></div>
     ${k==='eu'?`<div class="prc reveal">
