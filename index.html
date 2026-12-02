@@ -1728,7 +1728,7 @@ const REVIEWS=[
 ];
 let CUR='USD';try{CUR=localStorage.getItem('4auto_cur')||'USD'}catch(e){}
 // Курс валют: rates.json оновлюється автоматично з rulya-bank.com.ua (GitHub Actions), тут — запасні значення
-let RATES={usd:[44.70,45.50],eur:[49.00,49.80],time:'',src:'rulya-bank.com.ua'};
+let RATES={usd:[44.80,45.60],eur:[48.90,49.70],time:'',src:'rulya-bank.com.ua'};
 const sp=n=>n.toLocaleString('uk-UA').replace(/\s/g,' ');
 const toCur=(n,c)=>c==='UAH'?Math.round(n*RATES.usd[1]/100)*100:c==='EUR'?Math.round(n*((RATES.usd[0]+RATES.usd[1])/2)/((RATES.eur[0]+RATES.eur[1])/2)/10)*10:n;
 const fmt=(n,c=CUR)=>{n=+n||0;const v=toCur(n,c);return c==='UAH'?sp(v)+' ₴':c==='EUR'?'€'+sp(v):'$'+sp(v)};
