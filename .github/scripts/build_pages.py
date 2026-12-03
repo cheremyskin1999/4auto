@@ -183,8 +183,12 @@ def main():
               "mainEntityOfPage": SITE + path, "image": SITE + "/media/car-poster.jpg",
               "author": {"@type": "Organization", "name": "4AUTO", "url": SITE + "/"},
               "publisher": {"@type": "Organization", "name": "4AUTO", "logo": {"@type": "ImageObject", "url": SITE + "/icon-512.png"}}}
-        doc = set_head(base, path, p["title"] + " — 4AUTO", p["desc"], jsonld=ld)
-        doc = doc.replace("<!--POST-->", p["html"], 1)
+        img = (SITE + "/" + p["img"]) if p.get("img") else None
+        if img:
+            ld["image"] = img
+        doc = set_head(base, path, p["title"] + " — 4AUTO", p["desc"], image=img, jsonld=ld)
+        cover = '<figure class="postCover"><img src="/%s" alt="%s"></figure>' % (p["img"], esc(p["title"])) if p.get("img") else ""
+        doc = doc.replace("<!--POST-->", cover + p["html"], 1)
         doc = doc.replace('<h1 id="postTitle"></h1>', '<h1 id="postTitle">%s</h1>' % esc(p["title"]), 1)
         doc = doc.replace('<meta property="og:type" content="website">', '<meta property="og:type" content="article">', 1)
         write(path, doc)
