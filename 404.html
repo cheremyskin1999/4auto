@@ -162,7 +162,7 @@ h2{font-size:clamp(28px,4vw,48px);line-height:1.08;font-weight:800}
 
 /* stats */
 .statsBar{padding:60px 0;border-bottom:1px solid var(--line);background:var(--bg2)}
-.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:20px;text-align:center}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;text-align:center}
 .stats > div{border-left:2px solid var(--red)}
 .stats > div:first-child{border-left:0}
 .stats b{display:block;font-family:Unbounded;font-size:clamp(30px,4vw,46px);color:var(--gold2)}
@@ -438,6 +438,7 @@ html.light .calcT td:last-child{color:#1b1b1f}
 .meText h2{margin-bottom:22px}.meText .lead{line-height:1.7}
 .meSign{margin:28px 0 30px;padding-left:18px;border-left:3px solid var(--red2)}.meSign span{display:block;font:italic 600 30px Georgia,serif;color:var(--gold2)}.meSign small{color:var(--muted);font-size:13px;letter-spacing:.12em;text-transform:uppercase}
 .meBtns{display:flex;gap:12px;flex-wrap:wrap}
+@media(max-width:700px){.stats>div:last-child:nth-child(odd){grid-column:1/-1}}
 .mapLbl{position:absolute;left:50%;top:calc(45% + 22px);transform:translateX(-50%);z-index:3;pointer-events:none;text-align:center;padding:8px 16px 9px;border-radius:12px;background:rgba(16,16,19,.82);backdrop-filter:blur(6px);border:1px solid rgba(201,161,90,.45);box-shadow:0 10px 30px -10px rgba(0,0,0,.7);white-space:nowrap;animation:mapLblIn .9s cubic-bezier(.2,.8,.2,1) .3s both,mapLblFloat 3.2s ease-in-out 1.2s infinite}
 .mapLbl b{display:block;font:700 15px Unbounded,sans-serif;letter-spacing:.02em;background:linear-gradient(90deg,var(--gold),#fff3d6 45%,var(--gold2) 55%,var(--gold));background-size:220% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:mapLblShine 3.5s linear infinite}
 .mapLbl small{display:block;margin-top:2px;font-size:11px;color:#a9a7ab;letter-spacing:.04em}
@@ -1310,7 +1311,6 @@ html.light .bigYears b{-webkit-text-stroke-color:#9a6a1e}
       <div class="reveal"><b data-count="1000" data-plus>0</b><span>авто пригнано</span></div>
       <div class="reveal"><b data-count="15" data-plus>0</b><span>років на ринку</span></div>
       <div class="reveal"><b data-count="21">0</b><span>днів — середній термін доставки</span></div>
-      <div class="reveal"><b data-count="30" data-pct>0</b><span>економії проти ринку України</span></div>
     </div>
   </div>
 
@@ -1505,7 +1505,6 @@ html.light .bigYears b{-webkit-text-stroke-color:#9a6a1e}
       <div class="reveal"><b data-count="1000" data-plus>0</b><span>авто пригнано</span></div>
       <div class="reveal"><b data-count="15" data-plus>0</b><span>років на ринку</span></div>
       <div class="reveal"><b data-count="21">0</b><span>днів — середня доставка</span></div>
-      <div class="reveal"><b data-count="30" data-pct>0</b><span>економії проти ринку</span></div>
     </div>
   </div>
   <section>
