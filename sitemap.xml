@@ -1,4 +1,14 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://4our-auto.com/</loc><changefreq>daily</changefreq><priority>1.0</priority></url>
+  <url><loc>https://4our-auto.com/</loc><lastmod>2026-12-03</lastmod><priority>1.0</priority></url>
+  <url><loc>https://4our-auto.com/katalog/</loc><lastmod>2026-12-03</lastmod><priority>0.9</priority></url>
+  <url><loc>https://4our-auto.com/poslugy/</loc><lastmod>2026-12-03</lastmod><priority>0.8</priority></url>
+  <url><loc>https://4our-auto.com/poslugy/avto-pid-kliuch/</loc><lastmod>2026-12-03</lastmod><priority>0.8</priority></url>
+  <url><loc>https://4our-auto.com/poslugy/kupivlia-avto-v-yes/</loc><lastmod>2026-12-03</lastmod><priority>0.7</priority></url>
+  <url><loc>https://4our-auto.com/poslugy/avto-z-kanady/</loc><lastmod>2026-12-03</lastmod><priority>0.7</priority></url>
+  <url><loc>https://4our-auto.com/poslugy/ohliad-avto-v-ukraini/</loc><lastmod>2026-12-03</lastmod><priority>0.7</priority></url>
+  <url><loc>https://4our-auto.com/pro-nas/</loc><lastmod>2026-12-03</lastmod><priority>0.6</priority></url>
+  <url><loc>https://4our-auto.com/vidguky/</loc><lastmod>2026-12-03</lastmod><priority>0.6</priority></url>
+  <url><loc>https://4our-auto.com/pytannia/</loc><lastmod>2026-12-03</lastmod><priority>0.6</priority></url>
+  <url><loc>https://4our-auto.com/kontakty/</loc><lastmod>2026-12-03</lastmod><priority>0.6</priority></url>
 </urlset>

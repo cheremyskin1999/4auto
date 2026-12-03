@@ -3,9 +3,18 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>4AUTO — Авто з Європи під ключ</title>
+<title>4AUTO — Пригін авто з Європи під ключ | Радивилів, Рівненська обл.</title>
+<meta name="description" content="Пригін авто з Європи та Канади під ключ: підбір, перевірка історії, огляд наживо, доставка, розмитнення й реєстрація. 15+ років на ринку, 1000+ пригнаних авто. Авто в наявності в Радивилові.">
 <link rel="canonical" href="https://4our-auto.com/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="4AUTO">
+<meta property="og:locale" content="uk_UA">
 <meta property="og:url" content="https://4our-auto.com/">
+<meta property="og:title" content="4AUTO — Пригін авто з Європи під ключ">
+<meta property="og:description" content="Підбір, перевірка, доставка й розмитнення авто з Європи та Канади. 15+ років, 1000+ пригнаних авто.">
+<meta property="og:image" content="https://4our-auto.com/media/car-poster.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<!--SEO-JSONLD--><script type="application/ld+json">{"@context":"https://schema.org","@type":"AutoDealer","@id":"https://4our-auto.com/#dealer","name":"4AUTO — пригін авто з Європи","alternateName":"4AUTORADYVYLIV","url":"https://4our-auto.com/","logo":"https://4our-auto.com/icon-512.png","image":"https://4our-auto.com/media/car-poster.jpg","description":"Пригін авто з Європи та Канади під ключ: підбір, перевірка, доставка, розмитнення та реєстрація. 15+ років на ринку, 1000+ пригнаних авто.","telephone":["+380938892154","+380678892154"],"address":{"@type":"PostalAddress","addressLocality":"Радивилів","addressRegion":"Рівненська область","postalCode":"35500","addressCountry":"UA"},"geo":{"@type":"GeoCoordinates","latitude":50.138538,"longitude":25.263016},"hasMap":"https://maps.app.goo.gl/ynfHCqCxbbo2m8ND9","openingHoursSpecification":[{"@type":"OpeningHoursSpecification","dayOfWeek":["Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"],"opens":"09:00","closes":"20:00"}],"areaServed":"UA","priceRange":"$$","sameAs":["https://t.me/+wmlpgPL8U2g3NDI6","https://www.instagram.com/4auto_radyvyliv"]}</script><!--/SEO-JSONLD-->
 <link rel="icon" type="image/svg+xml" href="favicon.svg">
 <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
@@ -1811,7 +1820,7 @@ const Stats=(()=>{const DK='4auto_stats_demo';const me=()=>{try{return localStor
     const since=Date.now()-d*864e5,a=JSON.parse(localStorage.getItem(DK)||'[]').filter(x=>Date.parse(x.created_at)>=since),by={},cars={},src={};
     a.forEach(x=>{const day=x.created_at.slice(0,10);by[day]=by[day]||{day,v:0,c:0};if(x.kind==='visit'){by[day].v++;src[x.src||'Прямий захід']=(src[x.src||'Прямий захід']||0)+1}else{by[day].c++;cars[x.car_id]=(cars[x.car_id]||0)+1}});
     return{total:a.filter(x=>x.kind==='visit').length,views:a.filter(x=>x.kind==='car').length,days:Object.values(by).sort((x,y)=>x.day<y.day?-1:1),cars:Object.entries(cars).map(([car_id,n])=>({car_id:+car_id,n})).sort((x,y)=>y.n-x.n).slice(0,20),src:Object.entries(src).map(([src,n])=>({src,n})).sort((x,y)=>y.n-x.n)}};
-  return{visit(){if(location.hash.startsWith('#admin'))return;once('4a_vis',()=>put('visit'))},car(id){once('4a_car_'+id,()=>put('car',id))},summary}})();
+  return{visit(){if(RT()==='admin')return;once('4a_vis',()=>put('visit'))},car(id){once('4a_car_'+id,()=>put('car',id))},summary}})();
 const LeadsDB=(()=>{
 
   let live=false,sb=null,loading=null;
@@ -1866,8 +1875,8 @@ const CarsDB=(()=>{
       return c.storage.from('cars').getPublicUrl(base+'.jpg').data.publicUrl}
   };
 })();
-async function loadCars(){try{const l=await CarsDB.list();CARS=l.map(c=>({...c,photos:c.photos||[],status:c.status||'available'}))}catch(e){console.warn('cars load failed',e)}const first=!carsLoaded;carsLoaded=true;if(first&&currentPage()==='car'&&!CARS.find(x=>String(x.id)===location.hash.slice(5))){location.hash='catalog';return}refreshCars()}
-function refreshCars(){fillBrands();renderHomeCars();const p=currentPage();if(p==='catalog')renderCatalog();if(p==='car'){renderCar(location.hash.slice(5));observe(document.querySelector('.page.active'))}}
+async function loadCars(){try{const l=await CarsDB.list();CARS=l.map(c=>({...c,photos:c.photos||[],status:c.status||'available'}))}catch(e){console.warn('cars load failed',e)}const first=!carsLoaded;carsLoaded=true;if(first&&currentPage()==='car'&&!CARS.find(x=>String(x.id)===RT().slice(4))){go('catalog',true);return}refreshCars();if(first&&PATHMODE&&currentPage()==='car')route()}
+function refreshCars(){fillBrands();renderHomeCars();const p=currentPage();if(p==='catalog')renderCatalog();if(p==='car'){renderCar(RT().slice(4));observe(document.querySelector('.page.active'))}}
 
 let carTab='all',edPhotos=[],edId=null,edReports=[];
 const CST={available:'В наявності',transit:'В дорозі',sold:'Продано'};
@@ -2196,11 +2205,25 @@ document.querySelectorAll('.rtTab').forEach(b=>b.onclick=()=>{const k=b.dataset.
 
 /* ================= ROUTER ================= */
 const titles={home:'4AUTO — Авто з Європи під ключ',catalog:'Каталог авто — 4AUTO',services:'Послуги — 4AUTO',about:'Про нас — 4AUTO',admin:'Адмін-панель — 4AUTO',reviews:'Відгуки — 4AUTO',faq:'Питання та відповіді — 4AUTO',contacts:'Контакти — 4AUTO'};
-function currentPage(){const h=location.hash.slice(1);return h.startsWith('car-')?'car':h.startsWith('svc-')&&SVC[h.slice(4)]?'svc':(titles[h]?h:'home')}
+/* Справжні адреси сторінок (для Google). На 4our-auto.com — /katalog/ тощо, в інших місцях (перегляд файлу) — старі #-адреси */
+const PATHMODE=/(^|\.)4our-auto\.com$/.test(location.hostname)||/^(localhost|127\.0\.0\.1)$/.test(location.hostname);
+const SITE='https://4our-auto.com';
+const PATHS={home:'/',catalog:'/katalog/',services:'/poslugy/','svc-eu':'/poslugy/avto-pid-kliuch/','svc-buy-eu':'/poslugy/kupivlia-avto-v-yes/','svc-ca':'/poslugy/avto-z-kanady/','svc-ua':'/poslugy/ohliad-avto-v-ukraini/',about:'/pro-nas/',reviews:'/vidguky/',faq:'/pytannia/',contacts:'/kontakty/',admin:'/admin/'};
+const TL={а:'a',б:'b',в:'v',г:'h',ґ:'g',д:'d',е:'e',є:'ie',ж:'zh',з:'z',и:'y',і:'i',ї:'i',й:'i',к:'k',л:'l',м:'m',н:'n',о:'o',п:'p',р:'r',с:'s',т:'t',у:'u',ф:'f',х:'kh',ц:'ts',ч:'ch',ш:'sh',щ:'shch',ь:'',ю:'iu',я:'ia',ы:'y',э:'e',ё:'io',ъ:''};
+const slugify=t=>String(t||'').toLowerCase().replace(/[а-яіїєґёыэъ]/g,ch=>TL[ch]??'').replace(/[^a-z0-9]+/g,'-').replace(/^-+|-+$/g,'').slice(0,60).replace(/-+$/,'');
+const carPath=c=>'/avto/'+c.id+'-'+slugify(`${c.mk} ${c.md} ${c.y||''}`)+'/';
+function pathOf(k){if(k.startsWith('car-')){const id=k.slice(4),c=CARS.find(x=>String(x.id)===id);return c?carPath(c):'/avto/'+id+'/'}return PATHS[k]||'/'}
+function keyOfPath(p){p=(p||'/').replace(/index\.html$/,'');if(!p.endsWith('/'))p+='/';const m=p.match(/^\/avto\/(\d+)/);if(m)return'car-'+m[1];for(const k in PATHS)if(PATHS[k]===p)return k;return'home'}
+const RT=()=>PATHMODE?keyOfPath(location.pathname):location.hash.slice(1);
+const isRouteKey=k=>!!k&&(k in PATHS||/^car-\d+$/.test(k)||(k.startsWith('svc-')&&SVC[k.slice(4)]));
+const absUrl=k=>PATHMODE?SITE+pathOf(k):location.origin+location.pathname+'#'+k;
+function go(k,replace){if(!PATHMODE){location.hash=k;return}const p=pathOf(k);if(location.pathname!==p||location.hash){history[replace?'replaceState':'pushState']({},'',p)}route()}
+if(PATHMODE){const h=location.hash.slice(1);if(isRouteKey(h))history.replaceState({},'',pathOf(h))}
+function currentPage(){const h=RT();return h.startsWith('car-')?'car':h.startsWith('svc-')&&SVC[h.slice(4)]?'svc':(titles[h]?h:'home')}
 let first=true;
 function route(){
-  const h=location.hash.slice(1);let page=currentPage();
-  if(page==='car'&&!renderCar(h.slice(4))){if(carsLoaded)page='catalog';else{document.getElementById('carCrumb').textContent='…';document.getElementById('carDetail').innerHTML='<div class="empty">Завантаження…</div>'}}
+  const h=RT();let page=currentPage();
+  if(page==='car'&&!renderCar(h.slice(4))){if(carsLoaded&&PATHMODE){history.replaceState({},'','/katalog/')}if(carsLoaded)page='catalog';else{document.getElementById('carCrumb').textContent='…';document.getElementById('carDetail').innerHTML='<div class="empty">Завантаження…</div>'}}
   if(page==='svc')renderSvc(h.slice(4));
   if(page==='catalog')renderCatalog();
   if(page==='contacts'&&orderModel){document.getElementById('fModel').value=orderModel;orderModel=''}
@@ -2210,6 +2233,7 @@ function route(){
   document.body.classList.toggle('adminMode',page==='admin');if(page==='admin')admOpen();
   document.querySelectorAll('#menu a,#drawer a').forEach(a=>a.classList.toggle('active',a.getAttribute('href')==='#'+(page==='car'?'catalog':page==='svc'?'services':page)&&!a.classList.contains('btn')));
   if(page!=='svc')document.title=page==='car'?document.getElementById('carCrumb').textContent+' — 4AUTO':titles[page];
+  if(PATHMODE){if(page==='car'){const c=CARS.find(x=>String(x.id)===h.slice(4));if(c&&location.pathname!==carPath(c))history.replaceState({},'',carPath(c))}const cn=document.querySelector('link[rel=canonical]');if(cn)cn.href=SITE+location.pathname}
   document.getElementById('drawer').classList.remove('open');
   window.scrollTo(0,0);
   nav.classList.toggle('solid',false);
@@ -2221,7 +2245,7 @@ function route(){
 
 /* ================= PDF-КАРТКА АВТО (друк / збереження в PDF) ================= */
 function carPDF(c){if(!c)return;const w=window.open('','_blank');if(!w){alert('Дозвольте спливні вікна для цього сайту, щоб зберегти PDF.');return}
-  const E=x=>esc(x==null?'':String(x)),title=`${c.mk} ${c.md}`,vid=ytId(c.video),url=vid?(ytShort(c.video)?'https://youtube.com/shorts/'+vid:'https://youtu.be/'+vid):location.origin+location.pathname+'#car-'+c.id,ph=(c.photos||[]).filter(Boolean),sold=c.status==='sold',transit=c.status==='transit';
+  const E=x=>esc(x==null?'':String(x)),title=`${c.mk} ${c.md}`,vid=ytId(c.video),url=vid?(ytShort(c.video)?'https://youtube.com/shorts/'+vid:'https://youtu.be/'+vid):absUrl('car-'+c.id),ph=(c.photos||[]).filter(Boolean),sold=c.status==='sold',transit=c.status==='transit';
   const logo=(document.querySelector('.logoSvg')||{}).outerHTML||'<b style="font:800 26px Inter;color:#fff">4AUTO</b>';
   const today=new Date().toLocaleDateString('uk-UA');
   const I={cal:'<rect x="3.5" y="5" width="17" height="15" rx="2.5"/><path d="M3.5 10h17M8 3v4M16 3v4"/>',road:'<path d="M12 21a9 9 0 1 1 9-9"/><path d="M12 12l4-4"/><circle cx="12" cy="12" r="1.4"/>',fuel:'<path d="M5 20V5.5A1.5 1.5 0 0 1 6.5 4h6A1.5 1.5 0 0 1 14 5.5V20M3.5 20h12M5 10h9M14 9l3.5 2.5V17a1.5 1.5 0 0 0 3 0V8l-2.5-2.5"/>',eng:'<path d="M4 10h2V8h3l1.5-2h4L16 8h2v3h2v4h-2v3h-5l-2 2H6v-4H4z"/>',bolt:'<path d="M13 2.5 5 13.5h6l-1 8 8-11h-6z"/>',gear:'<circle cx="6" cy="6" r="2"/><circle cx="12" cy="6" r="2"/><circle cx="18" cy="6" r="2"/><circle cx="6" cy="18" r="2"/><circle cx="12" cy="18" r="2"/><path d="M6 8v8M12 8v8M18 8v4H6"/>',drive:'<circle cx="6" cy="17" r="3"/><circle cx="18" cy="17" r="3"/><path d="M6 14V7h12v7M9 17h6"/>',car:'<path d="M4 16.5V12l2-5h12l2 5v4.5M3 16.5h18v2.5H3zM6.5 12h11"/><circle cx="7" cy="16.5" r="1.2"/><circle cx="17" cy="16.5" r="1.2"/>'};
@@ -2318,7 +2342,13 @@ document.getElementById('curBtn').addEventListener('click',e=>{e.stopPropagation
 document.getElementById('curMenu').addEventListener('click',e=>{const b=e.target.closest('[data-cur]');if(b){setCur(b.dataset.cur);document.getElementById('curMenu').hidden=true}});
 document.addEventListener('click',e=>{if(!e.target.closest('.curWrap')){const m=document.getElementById('curMenu');if(m)m.hidden=true}});
 curPaint();
-addEventListener('hashchange',route);
+addEventListener('hashchange',()=>{const h=location.hash.slice(1);if(!PATHMODE)return route();if(isRouteKey(h))go(h,true)});
+addEventListener('popstate',()=>{if(PATHMODE)route()});
+/* клік по внутрішньому посиланню (#catalog, #car-5 …) → справжня адреса без перезавантаження */
+document.addEventListener('click',e=>{if(e.defaultPrevented||e.button!==0||e.metaKey||e.ctrlKey||e.shiftKey)return;const a=e.target.closest('a[href^="#"]');if(!a)return;const k=a.getAttribute('href').slice(1);if(!PATHMODE||!isRouteKey(k))return;e.preventDefault();if(a.target==='_blank'){window.open(pathOf(k),'_blank');return}go(k)});
+/* правий клік / «відкрити в новій вкладці» — підставляємо справжню адресу */
+document.addEventListener('mouseover',e=>{if(!PATHMODE)return;const a=e.target.closest('a[href^="#"]');if(!a)return;const k=a.getAttribute('href').slice(1);if(isRouteKey(k)){a.dataset.k=k;a.setAttribute('href',pathOf(k))}});
+document.addEventListener('click',e=>{const a=e.target.closest('a[data-k]');if(!a||e.defaultPrevented||!PATHMODE||e.button!==0||e.metaKey||e.ctrlKey)return;if(a.hasAttribute('data-lead'))return;e.preventDefault();if(a.target==='_blank'){window.open(a.getAttribute('href'),'_blank');return}go(a.dataset.k)});
 
 /* ================= UI ================= */
 /* ================= SCROLL VIDEO ================= */

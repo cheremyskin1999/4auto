@@ -1,0 +1,28 @@
+name: Сторінки для Google (авто, sitemap)
+on:
+  push:
+    branches: [main]
+    paths: ["index.html", ".github/scripts/build_pages.py", "media/**"]
+  schedule:
+    - cron: "23 * * * *"   # щогодини — нові авто з адмінки з'являються в Google
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: site-commits
+  cancel-in-progress: false
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 .github/scripts/build_pages.py
+      - name: Зберегти сторінки
+        run: |
+          git add -A
+          if ! git diff --cached --quiet; then
+            git config user.name "4auto-bot"
+            git config user.email "actions@users.noreply.github.com"
+            git commit -m "Оновлено сторінки для Google"
+            git pull --rebase origin main && git push
+          fi
