@@ -108,7 +108,6 @@ def car_meta(c):
     price = int(float(c.get("p") or 0))
     status = c.get("status") or "available"
     bits = []
-    if c.get("y"): bits.append("%s р." % c["y"])
     if c.get("km") not in (None, ""): bits.append("%s км" % fmt_km(c["km"]))
     if c.get("fuel"): bits.append(str(c["fuel"]).lower())
     if c.get("eng"): bits.append("%s л" % str(c["eng"]).replace(",", "."))
