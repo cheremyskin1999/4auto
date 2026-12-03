@@ -34,6 +34,8 @@ PAGES = {
                   "Реальні відгуки покупців 4AUTO з AUTO.RIA, Google Maps та Instagram. Оцінка 5.0.", "0.6"),
     "/pytannia/": ("Питання та відповіді про пригін авто — 4AUTO",
                   "Скільки коштує пригін авто з Європи, скільки часу займає доставка, як перевіряємо авто, як відбувається оплата — відповіді на часті питання.", "0.6"),
+    "/blog/": ("Блог про пригін авто з Європи — поради, ціни, перевірка | 4AUTO",
+                  "Корисні статті про пригін авто з Європи та Канади: скільки коштує, як перевірити авто перед купівлею, звідки краще везти, етапи пригону під ключ.", "0.7"),
     "/kontakty/": ("Контакти — 4AUTO, Радивилів",
                   "Телефони, Telegram, Instagram і адреса 4AUTO в Радивилові (Рівненська обл.). Пн–Сб 9:00–20:00. Залиште заявку — передзвонимо за 15 хвилин.", "0.6"),
 }
@@ -140,15 +142,59 @@ def car_meta(c):
     return path, title, desc[:300], (photos[0] if photos else None), ld, status
 
 
+def blog_posts(tpl):
+    m = re.search(r"/\*BLOG-START\*/const BLOG=(.*?);/\*BLOG-END\*/", tpl, re.S)
+    return json.loads(m.group(1).replace("<\\/", "</")) if m else []
+
+
+def faq_items(tpl):
+    m = re.search(r"const FAQ=\[(.*?)\n\];", tpl, re.S)
+    if not m:
+        return []
+    return [(q, a) for q, a in re.findall(r"\['((?:[^'\\]|\\.)*)','((?:[^'\\]|\\.)*)'\]", m.group(1))]
+
+
+def strip_tags(h):
+    return re.sub(r"\s+", " ", re.sub(r"<[^>]+>", " ", h)).strip()
+
+
 def main():
     tpl = open(os.path.join(ROOT, "index.html"), encoding="utf-8").read()
     base = absolutize(tpl)
     today = datetime.date.today().isoformat()
     urls = [(SITE + "/", "1.0", today)]
 
+    faq = faq_items(tpl)
     for path, (title, desc, prio) in PAGES.items():
-        write(path, set_head(base, path, title, desc))
+        ld = None
+        if path == "/pytannia/" and faq:
+            ld = {"@context": "https://schema.org", "@type": "FAQPage",
+                  "mainEntity": [{"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in faq]}
+        write(path, set_head(base, path, title, desc, jsonld=ld))
         urls.append((SITE + path, prio, today))
+
+    # статті блогу: свій заголовок, опис, розмітка Article і готовий текст у HTML
+    posts = blog_posts(tpl)
+    bkeep = set()
+    for p in posts:
+        path = "/blog/%s/" % p["slug"]
+        ld = {"@context": "https://schema.org", "@type": "BlogPosting", "headline": p["title"], "description": p["desc"],
+              "datePublished": p["date"], "dateModified": p["date"], "inLanguage": "uk", "url": SITE + path,
+              "mainEntityOfPage": SITE + path, "image": SITE + "/media/car-poster.jpg",
+              "author": {"@type": "Organization", "name": "4AUTO", "url": SITE + "/"},
+              "publisher": {"@type": "Organization", "name": "4AUTO", "logo": {"@type": "ImageObject", "url": SITE + "/icon-512.png"}}}
+        doc = set_head(base, path, p["title"] + " — 4AUTO", p["desc"], jsonld=ld)
+        doc = doc.replace("<!--POST-->", p["html"], 1)
+        doc = doc.replace('<h1 id="postTitle"></h1>', '<h1 id="postTitle">%s</h1>' % esc(p["title"]), 1)
+        doc = doc.replace('<meta property="og:type" content="website">', '<meta property="og:type" content="article">', 1)
+        write(path, doc)
+        bkeep.add(p["slug"])
+        urls.append((SITE + path, "0.7", p["date"]))
+    bdir = os.path.join(ROOT, "blog")
+    if os.path.isdir(bdir):
+        for d in os.listdir(bdir):
+            if os.path.isdir(os.path.join(bdir, d)) and d not in bkeep:
+                shutil.rmtree(os.path.join(bdir, d), ignore_errors=True)
     for path in NOINDEX:
         write(path, set_head(base, path, "Адмін-панель — 4AUTO", "Вхід для менеджера", noindex=True))
 
