@@ -427,6 +427,16 @@ html.light .calcT td:last-child{color:#1b1b1f}
 .navCta:hover{transform:translateY(-1px);box-shadow:0 12px 30px -10px rgba(201,161,90,.9),inset 0 1px 0 rgba(255,255,255,.5)}
 @keyframes ctaShine{0%,70%{left:-60%}100%{left:130%}}
 @media(max-width:1100px){.navCta{padding:11px 16px;font-size:13.5px}.navCta svg{display:none}}
+.meSec{padding-top:10px}.meGrid{display:grid;grid-template-columns:minmax(0,440px) 1fr;gap:64px;align-items:center}
+@media(max-width:900px){.meGrid{grid-template-columns:1fr;gap:34px}}
+.mePhoto{position:relative;border-radius:26px;overflow:hidden;border:1px solid rgba(201,161,90,.35);background:#2b2c30;box-shadow:0 30px 60px -30px rgba(0,0,0,.8)}
+.mePhoto:before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 55%,rgba(17,18,20,.85));z-index:1;pointer-events:none}
+.mePhoto img{width:100%;display:block;aspect-ratio:3/4;object-fit:cover;object-position:50% 15%}
+.meBadge{position:absolute;left:20px;bottom:20px;z-index:2;display:flex;align-items:center;gap:12px;padding:12px 18px;border-radius:16px;background:rgba(17,18,20,.7);backdrop-filter:blur(8px);border:1px solid rgba(201,161,90,.4)}
+.meBadge b{font:800 26px Unbounded,sans-serif;color:var(--gold2)}.meBadge span{font-size:13px;color:#d4d2d6;line-height:1.2;max-width:80px}
+.meText h2{margin-bottom:22px}.meText .lead{line-height:1.7}
+.meSign{margin:28px 0 30px;padding-left:18px;border-left:3px solid var(--red2)}.meSign span{display:block;font:italic 600 30px Georgia,serif;color:var(--gold2)}.meSign small{color:var(--muted);font-size:13px;letter-spacing:.12em;text-transform:uppercase}
+.meBtns{display:flex;gap:12px;flex-wrap:wrap}
 .mapLbl{position:absolute;left:50%;top:calc(45% + 22px);transform:translateX(-50%);z-index:3;pointer-events:none;text-align:center;padding:8px 16px 9px;border-radius:12px;background:rgba(16,16,19,.82);backdrop-filter:blur(6px);border:1px solid rgba(201,161,90,.45);box-shadow:0 10px 30px -10px rgba(0,0,0,.7);white-space:nowrap;animation:mapLblIn .9s cubic-bezier(.2,.8,.2,1) .3s both,mapLblFloat 3.2s ease-in-out 1.2s infinite}
 .mapLbl b{display:block;font:700 15px Unbounded,sans-serif;letter-spacing:.02em;background:linear-gradient(90deg,var(--gold),#fff3d6 45%,var(--gold2) 55%,var(--gold));background-size:220% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:mapLblShine 3.5s linear infinite}
 .mapLbl small{display:block;margin-top:2px;font-size:11px;color:#a9a7ab;letter-spacing:.04em}
@@ -1475,6 +1485,18 @@ html.light .bigYears b{-webkit-text-stroke-color:#9a6a1e}
         <p>Знаємо європейський ринок зсередини: перевірених продавців, нюанси розмитнення та сертифікації. Тому кожен клієнт отримує авто з прозорою історією і точно розраховану вартість ще до купівлі.</p>
       </div>
       <div class="bigYears reveal"><b>15+</b><span>років на ринку</span><p>1000+ задоволених клієнтів по всій Україні</p></div>
+    </div>
+  </section>
+  <section class="meSec">
+    <div class="wrap meGrid">
+      <div class="mePhoto reveal"><img src="media/vlad.jpg" alt="Влад — засновник 4AUTO" loading="lazy"><div class="meBadge"><b>15+</b><span>років досвіду</span></div></div>
+      <div class="meText reveal">
+        <div class="kicker">Про мене</div>
+        <h2>Мене звати <em>Влад</em></h2>
+        <p class="lead">Уже понад 15 років наша команда займається підбором і доставкою автомобілів під замовлення, а також продажем авто з Європи, які є в наявності.</p>
+        <div class="meSign"><span>Влад</span><small>Засновник 4AUTO</small></div>
+        <div class="meBtns"><a href="https://t.me/auto4ukraine" target="_blank" rel="noopener" class="btn btn-gold">✈ Написати мені в Telegram</a><a href="tel:+380938892154" class="btn btn-ghost">+38 (093) 889-21-54</a></div>
+      </div>
     </div>
   </section>
   <div class="statsBar" style="border-top:1px solid var(--line)">
