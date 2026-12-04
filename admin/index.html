@@ -2305,7 +2305,7 @@ function renderPost(slug){const p=BLOG.find(x=>x.slug===slug);if(!p)return false
 renderBlog();
 
 /* ================= ROUTER ================= */
-const titles={home:'4AUTO — Авто з Європи під ключ',blog:'Блог про пригін авто — 4AUTO',catalog:'Каталог авто — 4AUTO',services:'Послуги — 4AUTO',about:'Про нас — 4AUTO',admin:'Адмін-панель — 4AUTO',reviews:'Відгуки — 4AUTO',faq:'Питання та відповіді — 4AUTO',contacts:'Контакти — 4AUTO'};
+const titles={home:'4AUTO — Пригін авто з Європи під ключ',blog:'Блог про пригін авто — 4AUTO',catalog:'Каталог авто — 4AUTO',services:'Послуги — 4AUTO',about:'Про нас — 4AUTO',admin:'Адмін-панель — 4AUTO',reviews:'Відгуки — 4AUTO',faq:'Питання та відповіді — 4AUTO',contacts:'Контакти — 4AUTO'};
 /* Справжні адреси сторінок (для Google). На 4our-auto.com — /katalog/ тощо, в інших місцях (перегляд файлу) — старі #-адреси */
 const PATHMODE=/(^|\.)4our-auto\.com$/.test(location.hostname)||/^(localhost|127\.0\.0\.1)$/.test(location.hostname);
 const SITE='https://4our-auto.com';
