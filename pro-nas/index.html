@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="uk">
 <head>
-<meta charset="UTF-8">
+<meta charset="UTF-8"><script>if(/(^|\.)4our-auto\.com$|^(localhost|127\.0\.0\.1)$/.test(location.hostname))document.write('<base href="/">')</script>
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Про нас — 4AUTO, пригін авто з Європи 15+ років</title>
 <meta name="description" content="4AUTO — понад 15 років пригону авто з Європи, 1000+ задоволених клієнтів по всій Україні. Прозорі умови, перевірені авто, договір.">
@@ -2388,12 +2388,13 @@ document.querySelectorAll('.rtTab').forEach(b=>b.onclick=()=>{const k=b.dataset.
 const fmtDate=d=>{try{return new Date(d+'T12:00:00').toLocaleDateString('uk-UA',{day:'numeric',month:'long',year:'numeric'})}catch(e){return d}};
 const BICO={'✓':'<path d="M12 3l7 3v5.5c0 4.5-3 8-7 9.5-4-1.5-7-5-7-9.5V6z"/><path d="M8.8 12.2l2.2 2.2 4.4-4.6"/>','⌖':'<path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/>','⇄':'<path d="M4 8h14l-3.5-3.5M20 16H6l3.5 3.5"/>','⟳':'<path d="M12 21a9 9 0 1 1 9-9"/><path d="M12 12l4-4"/><circle cx="12" cy="12" r="1.4"/>','→':'<circle cx="5" cy="6" r="2"/><circle cx="19" cy="18" r="2"/><path d="M7 6h7a3.5 3.5 0 0 1 0 7H10a3.5 3.5 0 0 0 0 7h7"/>'};
 const bIco=c=>BICO[c]?`<svg viewBox="0 0 24 24">${BICO[c]}</svg>`:c;
-const postCard=p=>`<a class="bCard reveal${p.img?' hasImg':''}" href="#post-${p.slug}">${p.img?`<div class="bImg"><img src="${p.img.replace(/\.jpg$/,'_t.jpg')}" alt="${p.title}" loading="lazy"></div>`:''}<div class="bTop"><span class="blIco">${bIco(p.ico)}</span><span class="bCat">${p.cat}</span></div><h3>${p.title}</h3><p>${p.desc}</p><div class="bFoot"><span>${fmtDate(p.date)} · ${p.read} хв читання</span><em>Читати →</em></div></a>`;
+const imgU=u=>!u?'':/^(https?:|data:|blob:|\/)/.test(u)||!/^https?:/.test(location.protocol)?u:'/'+u;
+const postCard=p=>`<a class="bCard reveal${p.img?' hasImg':''}" href="#post-${p.slug}">${p.img?`<div class="bImg"><img src="${imgU(p.img).replace(/\.jpg$/,'_t.jpg')}" alt="${p.title}" loading="lazy"></div>`:''}<div class="bTop"><span class="blIco">${bIco(p.ico)}</span><span class="bCat">${p.cat}</span></div><h3>${p.title}</h3><p>${p.desc}</p><div class="bFoot"><span>${fmtDate(p.date)} · ${p.read} хв читання</span><em>Читати →</em></div></a>`;
 function renderBlog(){const l=document.getElementById('blogList');if(l)l.innerHTML=BLOG.map(postCard).join('');const h=document.getElementById('homeBlog');if(h)h.innerHTML=BLOG.slice(0,3).map(postCard).join('');try{[l,h].forEach(x=>x&&observe(x))}catch(e){}}
 function renderPost(slug){const p=BLOG.find(x=>x.slug===slug);if(!p)return false;
   document.getElementById('postTitle').textContent=p.title;document.getElementById('postCrumb').textContent=p.cat;
   document.getElementById('postMeta').innerHTML=`<span class="bCat">${p.cat}</span><span>${fmtDate(p.date)}</span><span>${p.read} хв читання</span><span>4AUTO</span>`;
-  document.getElementById('postBody').innerHTML=(p.img?`<figure class="postCover"><img src="${p.img}" alt="${p.title}"></figure>`:'')+p.html;
+  document.getElementById('postBody').innerHTML=(p.img?`<figure class="postCover"><img src="${imgU(p.img)}" alt="${p.title}"></figure>`:'')+p.html;
   document.getElementById('postMore').innerHTML=BLOG.filter(x=>x!==p).slice(0,3).map(postCard).join('');
   document.title=p.title+' — 4AUTO';const md=document.querySelector('meta[name=description]');if(md)md.content=p.desc;return true}
 renderBlog();
@@ -2436,7 +2437,7 @@ function html2md(html){const d=new DOMParser().parseFromString('<div>'+html+'</d
     else out.push(n.outerHTML.replace(/\n\s*\n/g,'\n'))});return out.join('\n\n')}
 let pEdit=null,pImg='';
 function postsAdmRender(){const el=document.getElementById('postList');if(!el)return;
-  el.innerHTML=BLOG.length?BLOG.map(p=>`<div class="cr" data-pslug="${p.slug}"><div class="crImg" style="${p.img?`background-image:url('${p.img.replace(/\.jpg$/,'_t.jpg')}'),url('${p.img}')`:''}">${p.img?'':'✎'}</div><div><div class="crT">${escH(p.title)}</div><div class="crS">${fmtDate(p.date)} · ${escH(p.cat)} · ${p.read} хв${p._db?'<span class="crTag mine">Додана в адмінці</span>':''}</div></div><div class="crActs"><a class="btn btn-ghost" href="${absUrl('post-'+p.slug)}" target="_blank" rel="noopener">Відкрити</a><button class="btn btn-ghost" data-pe>Редагувати</button><button class="btn btn-ghost" data-pd>Видалити</button></div></div>`).join(''):'<div class="empty">Статей ще немає</div>'}
+  el.innerHTML=BLOG.length?BLOG.map(p=>`<div class="cr" data-pslug="${p.slug}"><div class="crImg" style="${p.img?`background-image:url('${imgU(p.img).replace(/\.jpg$/,'_t.jpg')}'),url('${imgU(p.img)}')`:''}">${p.img?'':'✎'}</div><div><div class="crT">${escH(p.title)}</div><div class="crS">${fmtDate(p.date)} · ${escH(p.cat)} · ${p.read} хв${p._db?'<span class="crTag mine">Додана в адмінці</span>':''}</div></div><div class="crActs"><a class="btn btn-ghost" href="${absUrl('post-'+p.slug)}" target="_blank" rel="noopener">Відкрити</a><button class="btn btn-ghost" data-pe>Редагувати</button><button class="btn btn-ghost" data-pd>Видалити</button></div></div>`).join(''):'<div class="empty">Статей ще немає</div>'}
 function pCoverRender(){document.getElementById('pCover').innerHTML=pImg?`<img src="${pImg}" alt=""><button type="button" class="btn btn-ghost" id="pCoverDel" style="justify-self:start;padding:8px 14px;font-size:13px">Прибрати фото</button>`:''}
 function pCnt(){const f=document.getElementById('postEd'),n=f.elements.desc.value.length,c=document.getElementById('pdCnt');c.textContent=n+' / 160';c.classList.toggle('over',n>160)}
 function postEdit(slug){const f=document.getElementById('postEd'),p=slug?BLOG.find(x=>x.slug===slug):null;pEdit=p?p.slug:null;pImg=p?p.img||'':'';
