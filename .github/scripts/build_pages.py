@@ -39,7 +39,8 @@ PAGES = {
     "/kontakty/": ("Контакти — 4AUTO, Радивилів",
                   "Телефони, Telegram, Instagram і адреса 4AUTO в Радивилові (Рівненська обл.). Пн–Сб 9:00–20:00. Залиште заявку — передзвонимо за 15 хвилин.", "0.6"),
 }
-NOINDEX = ["/admin/"]
+NOINDEX = {"/admin/": ("Адмін-панель — 4AUTO", "Вхід для менеджера"),
+           "/obrane/": ("Обране авто — 4AUTO", "Ваші збережені авто та порівняння")}
 
 TL = dict(zip("абвгґдеєжзиіїйклмнопрстуфхцчшщьюяыэёъ",
               ["a","b","v","h","g","d","e","ie","zh","z","y","i","i","i","k","l","m","n","o","p","r","s","t","u","f","kh","ts","ch","sh","shch","","iu","ia","y","e","io",""]))
@@ -147,6 +148,39 @@ def blog_posts(tpl):
     return json.loads(m.group(1).replace("<\\/", "</")) if m else []
 
 
+def fetch_posts():
+    req = urllib.request.Request(SUPABASE_URL + "/rest/v1/posts?select=*",
+                                 headers={"apikey": SUPABASE_KEY, "Authorization": "Bearer " + SUPABASE_KEY})
+    return json.loads(urllib.request.urlopen(req, timeout=30).read().decode("utf-8"))
+
+
+def merge_posts(base, rows):
+    """Вбудовані статті + статті з адмінки (стаття з бази замінює вбудовану з тим самим slug)."""
+    m = {p["slug"]: dict(p) for p in base}
+    for r in rows or []:
+        if not r.get("slug"):
+            continue
+        if r.get("published") is False:
+            m.pop(r["slug"], None)
+            continue
+        m[r["slug"]] = {"slug": r["slug"], "title": r.get("title") or "", "desc": r.get("descr") or "",
+                        "cat": r.get("cat") or "Поради", "date": str(r.get("date") or r.get("created_at") or "")[:10],
+                        "img": r.get("img") or "", "html": r.get("html") or "",
+                        "mod": str(r.get("updated_at") or r.get("date") or "")[:10]}
+    return sorted(m.values(), key=lambda p: p["date"], reverse=True)
+
+
+def img_url(img):
+    if not img:
+        return None
+    return img if img.startswith("http") else SITE + "/" + img.lstrip("/")
+
+
+def grev_link(tpl):
+    m = re.search(r"const GREV='([^']+)'", tpl)
+    return m.group(1) if m else "https://maps.app.goo.gl/ynfHCqCxbbo2m8ND9"
+
+
 def faq_items(tpl):
     m = re.search(r"const FAQ=\[(.*?)\n\];", tpl, re.S)
     if not m:
@@ -174,33 +208,47 @@ def main():
         urls.append((SITE + path, prio, today))
 
     # статті блогу: свій заголовок, опис, розмітка Article і готовий текст у HTML
-    posts = blog_posts(tpl)
+    try:
+        rows, pok = fetch_posts(), True
+    except Exception as e:
+        print("Не вдалося отримати статті з бази:", e)
+        rows, pok = [], False
+    posts = merge_posts(blog_posts(tpl), rows)
     bkeep = set()
     for p in posts:
         path = "/blog/%s/" % p["slug"]
         ld = {"@context": "https://schema.org", "@type": "BlogPosting", "headline": p["title"], "description": p["desc"],
-              "datePublished": p["date"], "dateModified": p["date"], "inLanguage": "uk", "url": SITE + path,
+              "datePublished": p["date"], "dateModified": p.get("mod") or p["date"], "inLanguage": "uk", "url": SITE + path,
               "mainEntityOfPage": SITE + path, "image": SITE + "/media/car-poster.jpg",
               "author": {"@type": "Organization", "name": "4AUTO", "url": SITE + "/"},
               "publisher": {"@type": "Organization", "name": "4AUTO", "logo": {"@type": "ImageObject", "url": SITE + "/icon-512.png"}}}
-        img = (SITE + "/" + p["img"]) if p.get("img") else None
+        img = img_url(p.get("img"))
         if img:
             ld["image"] = img
         doc = set_head(base, path, p["title"] + " — 4AUTO", p["desc"], image=img, jsonld=ld)
-        cover = '<figure class="postCover"><img src="/%s" alt="%s"></figure>' % (p["img"], esc(p["title"])) if p.get("img") else ""
+        cover = '<figure class="postCover"><img src="%s" alt="%s"></figure>' % (img, esc(p["title"])) if img else ""
         doc = doc.replace("<!--POST-->", cover + p["html"], 1)
         doc = doc.replace('<h1 id="postTitle"></h1>', '<h1 id="postTitle">%s</h1>' % esc(p["title"]), 1)
         doc = doc.replace('<meta property="og:type" content="website">', '<meta property="og:type" content="article">', 1)
         write(path, doc)
         bkeep.add(p["slug"])
-        urls.append((SITE + path, "0.7", p["date"]))
+        urls.append((SITE + path, "0.7", p.get("mod") or p["date"]))
     bdir = os.path.join(ROOT, "blog")
-    if os.path.isdir(bdir):
+    if pok and os.path.isdir(bdir):
         for d in os.listdir(bdir):
             if os.path.isdir(os.path.join(bdir, d)) and d not in bkeep:
                 shutil.rmtree(os.path.join(bdir, d), ignore_errors=True)
-    for path in NOINDEX:
-        write(path, set_head(base, path, "Адмін-панель — 4AUTO", "Вхід для менеджера", noindex=True))
+    for path, (t, d) in NOINDEX.items():
+        write(path, set_head(base, path, t, d, noindex=True))
+
+    # /vidguk/ — коротке посилання для клієнтів: одразу відкриває відгук у Google
+    g = esc(grev_link(tpl))
+    write("/vidguk/", '<!doctype html><html lang="uk"><head><meta charset="utf-8"><meta name="robots" content="noindex">'
+          '<meta name="viewport" content="width=device-width,initial-scale=1"><title>Відгук про 4AUTO</title>'
+          '<meta http-equiv="refresh" content="0;url=%s"><link rel="icon" href="/favicon.svg"></head>'
+          '<body style="background:#111214;color:#eee;font-family:sans-serif;text-align:center;padding:60px 20px">'
+          '<p>Відкриваємо Google…</p><p><a style="color:#e0c28a" href="%s">Натисніть тут, якщо сторінка не відкрилась</a></p>'
+          '<script>location.replace("%s")</script></body></html>' % (g, g, g))
 
     # 404: та сама сторінка — відкриє нове авто ще до наступного оновлення
     with open(os.path.join(ROOT, "404.html"), "w", encoding="utf-8") as f:
