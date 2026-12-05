@@ -2419,7 +2419,7 @@ const PostsDB=(()=>{const DK='4auto_posts_demo';const H=()=>({apikey:SUPABASE_KE
   const ls={get(){try{return JSON.parse(localStorage.getItem(DK)||'[]')}catch(e){return[]}},set(v){try{localStorage.setItem(DK,JSON.stringify(v))}catch(e){throw new Error('Браузер не дозволив зберегти статтю')}}};
   const nice=e=>{const m=String(e&&e.message||e);return /posts|relation|schema cache|PGRST20/i.test(m)?'Блог у базі ще не підключено: запустіть у Supabase → SQL Editor файл «4AUTO-blog.sql».':'Не вдалося зберегти: '+m};
   return{
-    async list(){if(!(await LeadsDB.ready))return ls.get();const r=await fetch(SUPABASE_URL+'/rest/v1/posts?select=*',{headers:H()});if(!r.ok)throw new Error('posts '+r.status);return r.json()},
+    async list(){if(!(await LeadsDB.ready))return ls.get();const r=await fetch(SUPABASE_URL+'/rest/v1/posts?select=*',{headers:H(),cache:'no-store'});if(!r.ok)throw new Error('posts '+r.status);return r.json()},
     async save(row){if(!(await LeadsDB.ready)){ls.set([row,...ls.get().filter(x=>x.slug!==row.slug)]);return}
       const c=await LeadsDB.client();const{error}=await c.from('posts').upsert({...row,updated_at:new Date().toISOString()},{onConflict:'slug'});if(error)throw new Error(nice(error))},
     async remove(slug){if(BASE_SLUGS.has(slug)){const b=BLOG_BASE.find(p=>p.slug===slug);return this.save({slug,title:b.title,published:false})}
@@ -2428,7 +2428,10 @@ const PostsDB=(()=>{const DK='4auto_posts_demo';const H=()=>({apikey:SUPABASE_KE
 function mergePosts(rows){const m=new Map(BLOG_BASE.map(p=>[p.slug,{...p}]));
   (rows||[]).forEach(r=>{if(!r||!r.slug)return;if(r.published===false){m.delete(r.slug);return}m.set(r.slug,{slug:r.slug,title:r.title||'',desc:r.descr||'',cat:r.cat||'Поради',read:r.read||3,date:String(r.date||r.created_at||'').slice(0,10)||new Date().toISOString().slice(0,10),ico:r.ico||CAT_ICO[r.cat]||'✓',img:r.img||'',html:r.html||'',src:r.src||'',_db:1})});
   const l=[...m.values()].sort((a,b)=>a.date<b.date?1:a.date>b.date?-1:0);BLOG.length=0;BLOG.push(...l)}
-async function loadPosts(){let rows=[];try{rows=await PostsDB.list()}catch(e){console.warn('posts',e)}POSTS_DB=rows;mergePosts(rows);postsLoaded=true;renderBlog();
+let postsSig='',postsAt=0;
+function refreshPosts(){if(Date.now()-postsAt<15000)return;loadPosts()}
+addEventListener('visibilitychange',()=>{if(!document.hidden)refreshPosts()});addEventListener('pageshow',e=>{if(e.persisted)refreshPosts()});
+async function loadPosts(){postsAt=Date.now();let rows;try{rows=await PostsDB.list()}catch(e){console.warn('posts',e);if(postsLoaded)return;rows=[]}const sig=JSON.stringify(rows);if(postsLoaded&&sig===postsSig)return;postsSig=sig;POSTS_DB=rows;mergePosts(rows);postsLoaded=true;renderBlog();
   const h=RT();if(h.startsWith('post-')){if(BLOG.some(p=>'post-'+p.slug===h)){if(document.querySelector('.page.active')?.dataset.page==='post')renderPost(h.slice(5));else route()}else go('blog',true)}
   if(document.getElementById('admBlogView')&&!document.getElementById('admBlogView').hidden)postsAdmRender()}
 const escH=t=>String(t??'').replace(/[&<>"]/g,ch=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[ch]));
@@ -2570,6 +2573,7 @@ function route(){
   if(page==='post')renderPost(h.slice(5));
   if(page==='catalog')renderCatalog();
   if(page==='favs')renderFavs();
+  if(page==='home'||page==='blog'||page==='post')refreshPosts();
   if(page==='contacts'&&orderModel){document.getElementById('fModel').value=orderModel;orderModel=''}
   document.querySelectorAll('.page').forEach(p=>p.classList.toggle('active',p.dataset.page===page));
   if(typeof closeLead==='function')closeLead();
