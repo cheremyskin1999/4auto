@@ -2689,11 +2689,12 @@ document.addEventListener('click',e=>{const a=e.target.closest('a[data-k]');if(!
 /* ================= SCROLL VIDEO ================= */
 (()=>{const sec=document.getElementById('scrub'),v=document.getElementById('scrubVid'),fill=document.getElementById('scrubFill'),caps=[...sec.querySelectorAll('.scap')],hl=document.getElementById('heroLayer');
   const dw=innerWidth*Math.min(devicePixelRatio||1,2);const portrait=innerHeight>innerWidth*1.1&&innerWidth<=820;if(portrait)v.poster='/media/car-poster-m.jpg';
-  const url=portrait?'/media/car-m1080.mp4':'/media/car-1920.mp4';if(portrait)v.classList.add('vPortrait');
+  const url=portrait?'/media/car-m750.mp4':'/media/car-1600.mp4';if(portrait)v.classList.add('vPortrait');
   v.src=url;v.load();
   /* повністю завантажуємо відео в пам'ять — прокрутка без підвантажень і ривків */
-  if(location.protocol.startsWith('http')&&window.fetch&&window.URL){fetch(url).then(r=>r.ok?r.blob():Promise.reject()).then(b=>{const t=v.currentTime;v.src=URL.createObjectURL(b);v.addEventListener('loadedmetadata',()=>{try{v.currentTime=t}catch(e){}},{once:true});v.load()}).catch(()=>{})}
-  let target=0,cur=0,ready=false,primed=false;
+  if(location.protocol.startsWith('http')&&window.fetch&&window.URL){fetch(url).then(r=>r.ok?r.blob():Promise.reject()).then(b=>{const t=v.currentTime;v.src=URL.createObjectURL(b);blobbed=true;v.addEventListener('loadedmetadata',()=>{try{v.currentTime=t}catch(e){}},{once:true});v.load()}).catch(()=>{})}
+  let target=0,cur=0,ready=false,primed=false;var blobbed=false;
+  const inBuf=t=>{if(blobbed)return true;const b=v.buffered;for(let i=0;i<b.length;i++)if(t>=b.start(i)&&t<=b.end(i))return true;return false};
   const prime=()=>{if(primed)return;primed=true;const p=v.play();if(p&&p.then)p.then(()=>v.pause()).catch(()=>{})};
   v.addEventListener('loadedmetadata',()=>{ready=true});
   addEventListener('touchstart',prime,{once:true,passive:true});addEventListener('scroll',prime,{once:true,passive:true});
@@ -2706,7 +2707,7 @@ document.addEventListener('click',e=>{const a=e.target.closest('a[data-k]');if(!
     if(sec.offsetParent!==null){const p=prog();fill.style.transform=`scaleX(${p})`;
       caps.forEach(c=>c.classList.toggle('on',p>=+c.dataset.from&&p<+c.dataset.to));
       const hp=Math.min(1,p/0.2);hl.style.opacity=1-hp;hl.style.transform=`translateY(${-hp*60}px)`;hl.style.pointerEvents=hp>.6?'none':'';
-      if(v.readyState>=1&&v.duration){target=Math.max(0,(p-0.08)/0.92)*(v.duration-0.05);cur+=(target-cur)*0.12;if(Math.abs(target-cur)<0.003)cur=target;if(Math.abs(v.currentTime-cur)>(touch?0.034:0.02)&&!v.seeking){if(v.fastSeek&&touch&&Math.abs(v.currentTime-cur)>0.5)v.fastSeek(cur);else v.currentTime=cur}}}
+      if(v.readyState>=1&&v.duration){target=Math.max(0,(p-0.08)/0.92)*(v.duration-0.05);cur+=(target-cur)*0.12;if(Math.abs(target-cur)<0.003)cur=target;if(Math.abs(v.currentTime-cur)>(touch?0.034:0.02)&&!v.seeking&&inBuf(cur)){if(v.fastSeek&&touch&&Math.abs(v.currentTime-cur)>0.5)v.fastSeek(cur);else v.currentTime=cur}}}
     requestAnimationFrame(tick)}
   requestAnimationFrame(tick);
 })();
