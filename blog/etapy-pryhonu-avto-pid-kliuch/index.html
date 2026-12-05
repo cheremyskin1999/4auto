@@ -1235,7 +1235,7 @@ html.light .bigYears b{-webkit-text-stroke-color:#9a6a1e}
 .favB.on,.favWide.on{color:#ff4d5e}.favB.on svg,.favWide.on svg,.favNav.has svg{fill:currentColor}
 .favB.pop svg,.favWide.pop svg{animation:favPop .45s ease}
 @keyframes favPop{0%{transform:scale(1)}35%{transform:scale(1.45)}70%{transform:scale(.9)}100%{transform:scale(1)}}
-.carPic .vidBadge{right:58px}
+html,button,a,input,select,textarea{touch-action:manipulation}
 .cars.grid .favB{top:6px;right:6px;width:32px;height:32px}.cars.grid .favB svg{width:17px;height:17px}
 .favWide{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;margin:0 0 14px;padding:13px;border-radius:14px;border:1px solid #3c3d42;background:transparent;color:var(--text);font:700 15px Manrope,sans-serif;cursor:pointer;transition:.25s}
 .favWide:hover{border-color:#ff4d5e}.favWide.on{border-color:rgba(255,77,94,.5);background:rgba(255,77,94,.08)}
@@ -1932,7 +1932,7 @@ const specList=c=>[c.y,c.km!=null&&c.km!==''?kmF(c.km)+' км':'',[c.eng,c.fuel]
 const ytId=u=>{const m=String(u||'').match(/(?:youtu\.be\/|youtube(?:-nocookie)?\.com\/(?:watch\?(?:.*&)?v=|embed\/|shorts\/|live\/|v\/))([\w-]{11})/);return m?m[1]:''};
 const ytShort=u=>/\/shorts\//.test(String(u||''));
 const thumbOf=u=>/^https?:/.test(u)&&/\.jpg$/.test(u)?u.replace(/\.jpg$/,'_t.jpg'):u;
-const picHTML=(c,big)=>`<div class="carPic${big?' bigPic':''}${c.photos&&c.photos[0]?' hasPhoto':''}">${c.photos&&c.photos[0]?`<img class="cImg" loading="lazy" decoding="async" alt="" src="${big?c.photos[0]:thumbOf(c.photos[0])}" onerror="if(this.src!=='${c.photos[0]}')this.src='${c.photos[0]}'">`:''}${c.status==='sold'?`<span class="badge sold">Продано</span>`:`<span class="pill ${c.status==='transit'?'transit':'available'}"><i></i>${c.status==='transit'?'В дорозі':'В наявності'}</span>`}${c.photos&&c.photos.length>1?`<span class="phCnt">📷 ${c.photos.length}</span>`:''}${ytId(c.video)?`<span class="vidBadge"><svg viewBox="0 0 24 24"><path d="M8 5.5v13l11-6.5z"/></svg>Відео</span>`:''}<div class="yr">${c.y}</div><div class="mk">${esc(c.mk)}</div><div class="md">${esc(c.md)}</div></div>`;
+const picHTML=(c,big)=>`<div class="carPic${big?' bigPic':''}${c.photos&&c.photos[0]?' hasPhoto':''}">${c.photos&&c.photos[0]?`<img class="cImg" loading="lazy" decoding="async" alt="" src="${big?c.photos[0]:thumbOf(c.photos[0])}" onerror="if(this.src!=='${c.photos[0]}')this.src='${c.photos[0]}'">`:''}${c.status==='sold'?`<span class="badge sold">Продано</span>`:`<span class="pill ${c.status==='transit'?'transit':'available'}"><i></i>${c.status==='transit'?'В дорозі':'В наявності'}</span>`}${c.photos&&c.photos.length>1?`<span class="phCnt">📷 ${c.photos.length}</span>`:''}<div class="yr">${c.y}</div><div class="mk">${esc(c.mk)}</div><div class="md">${esc(c.md)}</div></div>`;
 const gbLbl=g=>g==='Механіка'?'Механіка':g?'Автомат'+(g!=='Автомат'?' ('+g+')':''):'';
 const autoDesc=c=>c.descr?c.descr.split('\n')[0]:`${c.mk} ${c.md} ${c.y} року — перевірена історія, ціна під ключ в Україні.`;
 const cardSpec=c=>[c.fuel&&c.fuel[0].toUpperCase()+c.fuel.slice(1),gbLbl(c.gb),c.y&&c.y+' р.',c.km!=null&&c.km!==''?kmF(c.km)+' км':'',c.hp?`${Math.round(c.hp*0.7355)} кВт (${c.hp} к.с.)`:'',c.dr].filter(Boolean);
