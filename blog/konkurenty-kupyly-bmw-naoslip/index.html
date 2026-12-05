@@ -65,12 +65,25 @@ nav ul a.active::after,nav ul a:hover::after{transform:scaleX(1)}
 nav .btn{padding:11px 20px;font-size:14px}
 #burger{display:none}
 @media(max-width:980px){nav ul{display:none}#burger{display:grid}nav .btn{display:none}}
-#drawer{position:fixed;inset:0;z-index:60;background:rgba(12,12,13,.97);display:flex;flex-direction:column;justify-content:center;gap:8px;padding:40px;opacity:0;visibility:hidden;transition:.35s}
-#drawer.open{opacity:1;visibility:visible}
-#drawer a{font:700 19px Unbounded,sans-serif;padding:11px 0;border-bottom:1px solid var(--line);transform:translateX(-20px);opacity:0;transition:.4s}
-#drawer.open a{transform:none;opacity:1}
-#drawer a.active{color:var(--gold2)}
-#drawer .close{position:absolute;top:18px;right:24px}
+#drawerBg{position:fixed;inset:0;z-index:48;background:rgba(0,0,0,.5);opacity:0;visibility:hidden;transition:opacity .3s,visibility .3s}
+#drawerBg.open{opacity:1;visibility:visible}
+#drawer{position:fixed;left:0;right:0;top:var(--navH,76px);z-index:49;max-height:calc(100dvh - var(--navH,76px));overflow:auto;overscroll-behavior:contain;background:rgba(19,20,23,.86);-webkit-backdrop-filter:blur(26px) saturate(1.5);backdrop-filter:blur(26px) saturate(1.5);border-bottom:1px solid var(--line);border-radius:0 0 28px 28px;box-shadow:0 34px 70px -24px rgba(0,0,0,.8);transform:translateY(-14px);opacity:0;visibility:hidden;transition:transform .4s cubic-bezier(.2,.8,.2,1),opacity .3s,visibility .3s}
+#drawer.open{transform:none;opacity:1;visibility:visible}
+#drawer .dIn{padding:10px 24px 26px;display:flex;flex-direction:column}
+#drawer .dLink{font:600 17px/1.2 Manrope,sans-serif;padding:12px 2px;color:var(--text);display:flex;align-items:center;gap:10px;opacity:0;transform:translateY(-8px);transition:opacity .35s,transform .35s,color .2s}
+#drawer.open .dLink{opacity:1;transform:none}
+#drawer .dLink.active{color:var(--gold2)}
+#drawer .dLink.active:before{content:"";width:7px;height:7px;border-radius:50%;background:var(--red2);box-shadow:0 0 10px var(--red2)}
+.dRow{display:flex;gap:10px;margin-top:16px;align-items:center;flex-wrap:wrap}
+#drawer .dTheme{width:52px;height:52px;flex:none}
+.dPill{height:52px;padding:0 20px;display:inline-flex;align-items:center;gap:8px;border-radius:14px;background:#26272c;border:1px solid #34353a;font:700 15px Manrope,sans-serif;color:var(--text)}
+.dPill svg{width:18px;height:18px}
+.dTg{background:rgba(42,171,238,.12);border-color:rgba(42,171,238,.3);color:#62c4f6}
+.dCall{margin-top:16px;height:58px;border-radius:999px;background:linear-gradient(135deg,var(--gold2),var(--gold));color:#1a1306;font:800 18px Manrope,sans-serif;display:flex;align-items:center;justify-content:center;gap:10px;box-shadow:0 16px 44px -14px rgba(201,161,90,.7)}
+.dCall svg{width:20px;height:20px}
+.dPhones{display:flex;justify-content:center;gap:18px;flex-wrap:wrap;margin-top:12px;font:600 14px Manrope,sans-serif;color:var(--muted)}
+nav.mOpen{background:rgba(19,20,23,.94);-webkit-backdrop-filter:blur(20px);backdrop-filter:blur(20px)}
+html.dLock,html.dLock body{overflow:hidden}
 
 /* ---------- PAGES ---------- */
 .page{display:none}
@@ -1091,7 +1104,7 @@ html.light .logoSvg{color:#16171a}
 html.light nav ul{color:#45464c}
 html.light nav ul a:hover,html.light nav ul a.active{color:#16171a}
 html.light .iconBtn{border:1px solid #d6d2ca}
-html.light #drawer{background:rgba(246,244,240,.98)}
+html.light #drawer{background:rgba(250,248,244,.9)}html.light .dPill{background:#fff;border-color:#e2ded6}html.light nav.mOpen{background:rgba(250,248,244,.95)}html.light .dTg{background:rgba(42,171,238,.1);color:#168ac4}html.light .dCall{color:#fff}
 html.light /* ---------- HERO ---------- */
 #hero{background:radial-gradient(ellipse 70% 45% at 75% 85%,rgba(179,34,46,.28),transparent 70%),
   radial-gradient(ellipse 45% 35% at 15% 15%,rgba(201,161,90,.10),transparent 70%),
@@ -1309,13 +1322,13 @@ html.light .gRevBtn{border:1px solid #e3e3e3}
     </div>
   </div>
 </nav>
-<div id="drawer">
-  <button class="iconBtn close" id="drawerClose">✕</button>
-  <a href="#home">Головна</a><a href="#catalog">Каталог</a><a href="#services">Послуги</a><a href="#about">Про нас</a><a href="#reviews">Відгуки</a><a href="#faq">Питання</a><a href="#blog">Блог</a><a href="#favs">Обране<span class="favD" id="favCntD"></span></a><a href="#contacts">Контакти</a>
-  <a href="#contacts" data-lead class="btn btn-gold" style="margin-top:20px;font:700 16px Manrope;border:0">Замовити авто</a>
-  <div style="margin-top:18px;display:grid;gap:4px;font:600 17px Manrope;color:var(--gold2)"><a href="tel:+380938892154" style="all:unset;cursor:pointer">+38 (093) 889-21-54</a><a href="tel:+380678892154" style="all:unset;cursor:pointer">+38 (067) 889-21-54</a></div>
-  <div class="socMini"><a style="opacity:1;transform:none;border:1px solid #3c3d42;font-size:0" href="https://t.me/+wmlpgPL8U2g3NDI6" target="_blank" rel="noopener" aria-label="Telegram"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M9.8 15.6l-.4 5.3c.6 0 .8-.3 1.1-.6l2.7-2.5 5.5 4c1 .6 1.7.3 2-.9l3.6-16.8c.3-1.5-.6-2.1-1.6-1.7L1.6 10.3C.1 10.9.1 11.7 1.3 12.1l5.4 1.7L19.3 6c.6-.4 1.1-.2.7.2z"/></svg></a><a style="opacity:1;transform:none;border:1px solid #3c3d42;font-size:0" href="https://www.instagram.com/4auto_radyvyliv" target="_blank" rel="noopener" aria-label="Instagram"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.4" cy="6.6" r="1" fill="currentColor" stroke="none"/></svg></a><a style="opacity:1;transform:none;border:1px solid #3c3d42;font-size:0" href="https://youtube.com/@4auto_vlad" target="_blank" rel="noopener" aria-label="YouTube"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M23 7.2a3 3 0 0 0-2.1-2.1C19 4.6 12 4.6 12 4.6s-7 0-8.9.5A3 3 0 0 0 1 7.2 31 31 0 0 0 .5 12a31 31 0 0 0 .5 4.8 3 3 0 0 0 2.1 2.1c1.9.5 8.9.5 8.9.5s7 0 8.9-.5a3 3 0 0 0 2.1-2.1 31 31 0 0 0 .5-4.8 31 31 0 0 0-.5-4.8zM9.7 15.1V8.9l5.8 3.1z"/></svg></a></div>
-</div>
+<div id="drawerBg"></div>
+<div id="drawer" aria-hidden="true"><div class="dIn">
+  <a href="#home" class="dLink">Головна</a><a href="#catalog" class="dLink">Каталог</a><a href="#services" class="dLink">Послуги</a><a href="#about" class="dLink">Про нас</a><a href="#reviews" class="dLink">Відгуки</a><a href="#faq" class="dLink">Питання</a><a href="#blog" class="dLink">Блог</a><a href="#favs" class="dLink">Обране<span class="favD" id="favCntD"></span></a><a href="#contacts" class="dLink">Контакти</a>
+  <div class="dRow"><button type="button" class="iconBtn themeBtn dTheme" id="dTheme" aria-label="Світла / темна тема"></button><a href="#contacts" data-lead class="dPill">Заявка</a><a href="https://t.me/+wmlpgPL8U2g3NDI6" target="_blank" rel="noopener" class="dPill dTg"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M9.8 15.6l-.4 5.3c.6 0 .8-.3 1.1-.6l2.7-2.5 5.5 4c1 .6 1.7.3 2-.9l3.6-16.8c.3-1.5-.6-2.1-1.6-1.7L1.6 10.3C.1 10.9.1 11.7 1.3 12.1l5.4 1.7L19.3 6c.6-.4 1.1-.2.7.2z"/></svg>Telegram</a></div>
+  <a href="tel:+380938892154" class="dCall"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M6.6 10.8a15.1 15.1 0 006.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1A17 17 0 013 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.3 0 .7-.2 1z"/></svg>Подзвонити</a>
+  <div class="dPhones"><a href="tel:+380938892154">+38 (093) 889-21-54</a><a href="tel:+380678892154">+38 (067) 889-21-54</a></div>
+</div></div>
 
 <!-- ================= HOME ================= -->
 <main class="page" data-page="home">
@@ -2199,7 +2212,7 @@ function openLead(model){
   leadForm.elements.model.value=model||'';
   const mc=document.getElementById('mCar');mc.textContent=model?(model.startsWith('Послуга')?model:'Авто: '+model):'';mc.classList.toggle('on',!!model);
   modal.classList.add('open');modal.setAttribute('aria-hidden','false');document.body.classList.add('lock');
-  document.getElementById('drawer').classList.remove('open');
+  closeMenu();
   setTimeout(()=>leadForm.elements.name.focus(),350);
 }
 function closeLead(){modal.classList.remove('open');modal.setAttribute('aria-hidden','true');document.body.classList.remove('lock')}
@@ -2579,10 +2592,10 @@ function route(){
   if(typeof closeLead==='function')closeLead();
   if(typeof closeLb==='function'&&!document.getElementById('lb').hidden)closeLb();
   document.body.classList.toggle('adminMode',page==='admin');if(page==='admin')admOpen();
-  document.querySelectorAll('#menu a,#drawer a').forEach(a=>a.classList.toggle('active',a.getAttribute('href')==='#'+(page==='car'?'catalog':page==='svc'?'services':page==='post'?'blog':page)&&!a.classList.contains('btn')));
+  document.querySelectorAll('#menu a,#drawer .dLink').forEach(a=>a.classList.toggle('active',a.getAttribute('href')==='#'+(page==='car'?'catalog':page==='svc'?'services':page==='post'?'blog':page)&&!a.classList.contains('btn')));
   if(page!=='svc'&&page!=='post')document.title=page==='car'?document.getElementById('carCrumb').textContent+' — 4AUTO':titles[page];
   if(PATHMODE){if(page==='car'){const c=CARS.find(x=>String(x.id)===h.slice(4));if(c&&location.pathname!==carPath(c))history.replaceState({},'',carPath(c))}const cn=document.querySelector('link[rel=canonical]');if(cn)cn.href=SITE+location.pathname}
-  document.getElementById('drawer').classList.remove('open');
+  closeMenu();
   window.scrollTo(0,0);
   nav.classList.toggle('solid',false);
   observe(document.querySelector('.page.active'));
@@ -2738,8 +2751,13 @@ const nav=document.getElementById('nav');
 document.getElementById('themeBtn').onclick=()=>{const L=!document.documentElement.classList.contains('light');document.body.classList.add('themeAnim');document.documentElement.classList.toggle('light',L);try{localStorage.setItem('4auto_theme',L?'light':'dark')}catch(e){}document.querySelector('meta[name=theme-color]').content=L?'#f6f4f0':'#111214';setTimeout(()=>document.body.classList.remove('themeAnim'),450)};
 if(document.documentElement.classList.contains('light'))document.querySelector('meta[name=theme-color]').content='#f6f4f0';
 addEventListener('scroll',()=>nav.classList.toggle('scrolled',scrollY>40));
-document.getElementById('burger').onclick=()=>document.getElementById('drawer').classList.add('open');
-document.getElementById('drawerClose').onclick=()=>document.getElementById('drawer').classList.remove('open');
+function closeMenu(){const d=document.getElementById('drawer');if(!d||!d.classList.contains('open'))return;d.classList.remove('open');d.setAttribute('aria-hidden','true');document.getElementById('drawerBg').classList.remove('open');document.getElementById('nav').classList.remove('mOpen');document.documentElement.classList.remove('dLock');const b=document.getElementById('burger');b.textContent='☰';b.setAttribute('aria-label','Меню')}
+function openMenu(){const d=document.getElementById('drawer'),n=document.getElementById('nav');document.documentElement.style.setProperty('--navH',n.getBoundingClientRect().bottom+'px');d.querySelectorAll('.dLink').forEach((a,i)=>a.style.transitionDelay=(40+i*28)+'ms');n.classList.add('mOpen');d.classList.add('open');d.setAttribute('aria-hidden','false');document.getElementById('drawerBg').classList.add('open');document.documentElement.classList.add('dLock');const b=document.getElementById('burger');b.textContent='✕';b.setAttribute('aria-label','Закрити меню')}
+document.getElementById('burger').onclick=()=>document.getElementById('drawer').classList.contains('open')?closeMenu():openMenu();
+document.getElementById('drawerBg').onclick=closeMenu;
+document.addEventListener('keydown',e=>{if(e.key==='Escape')closeMenu()});
+document.getElementById('drawer').addEventListener('click',e=>{if(e.target.closest('a'))setTimeout(closeMenu,10)});
+(()=>{const t=document.getElementById('themeBtn'),d=document.getElementById('dTheme');if(t&&d){d.innerHTML=t.innerHTML;d.onclick=()=>t.click()}})();
 const io=new IntersectionObserver(es=>es.forEach(e=>{
   const el=e.target;if(!el.isConnected||!el.parentElement){io.unobserve(el);return}if(!e.isIntersecting)return;
   const sib=[...el.parentElement.children].filter(c=>c.classList.contains('reveal'));
