@@ -21,7 +21,8 @@
 <link rel="icon" type="image/png" sizes="144x144" href="/favicon-144.png">
 <link rel="icon" type="image/svg+xml" href="/favicon.svg">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
-<link rel="manifest" href="site.webmanifest">
+<link rel="manifest" href="/site.webmanifest">
+<meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="4AUTO"><meta name="apple-mobile-web-app-status-bar-style" content="black"><meta name="application-name" content="4AUTO">
 <meta name="theme-color" content="#111214">
 <script>try{if(localStorage.getItem("4auto_theme")==="light")document.documentElement.classList.add("light")}catch(e){}</script>
 <meta name="apple-mobile-web-app-title" content="4AUTO">
@@ -83,6 +84,18 @@ nav .btn{padding:11px 20px;font-size:14px}
 .dPill{height:52px;padding:0 20px;display:inline-flex;align-items:center;gap:8px;border-radius:14px;background:#26272c;border:1px solid #34353a;font:700 15px Manrope,sans-serif;color:var(--text)}
 .dPill svg{width:18px;height:18px}
 .dTg{background:rgba(42,171,238,.12);border-color:rgba(42,171,238,.3);color:#62c4f6}
+.dInstall{margin-top:16px;display:flex;align-items:center;gap:14px;width:100%;padding:12px 16px;border-radius:18px;border:1px dashed rgba(201,161,90,.45);background:rgba(201,161,90,.07);color:var(--text);text-align:left;cursor:pointer;font:700 15px Manrope,sans-serif}
+.dInstall[hidden]{display:none}.dInstall svg{width:26px;height:26px;color:var(--gold2);flex:none}.dInstall small{display:block;font-weight:500;font-size:12.5px;color:var(--muted);margin-top:2px}
+.iSheet{position:fixed;inset:0;z-index:95;display:flex;align-items:flex-end;justify-content:center;visibility:hidden;opacity:0;transition:.3s}.iSheet.open{visibility:visible;opacity:1}
+.iBack{position:absolute;inset:0;background:rgba(0,0,0,.6);backdrop-filter:blur(4px)}
+.iCard{position:relative;width:min(460px,100%);margin:12px;padding:30px 24px 22px;border-radius:28px;background:linear-gradient(160deg,#202126,#17181b);border:1px solid #3a2a2d;box-shadow:0 40px 80px -20px rgba(0,0,0,.8);text-align:center;transform:translateY(30px);transition:transform .4s cubic-bezier(.2,.8,.2,1)}.iSheet.open .iCard{transform:none}
+.iIco{width:72px;height:72px;border-radius:18px;margin:0 auto 14px;display:block;box-shadow:0 10px 30px -8px rgba(179,34,46,.5)}
+.iCard h3{font:800 20px Unbounded,sans-serif;margin-bottom:8px}.iCard p{color:var(--muted);font-size:15px;line-height:1.5;margin-bottom:18px}
+.iCard ol{list-style:none;counter-reset:s;text-align:left;display:grid;gap:10px;margin:0 0 20px;padding:0}
+.iCard li{counter-increment:s;display:flex;align-items:center;gap:12px;padding:12px 14px;border-radius:14px;background:#26272c;font-weight:600;font-size:15px}
+.iCard li:before{content:counter(s);flex:none;width:26px;height:26px;border-radius:50%;background:var(--red2);color:#fff;font:800 13px/26px Manrope;text-align:center}
+.iCard li svg{width:22px;height:22px;flex:none;color:#4ea3ff;margin-left:auto}
+html.light .iCard{background:#fff;border-color:#e2ded6}html.light .iCard li{background:#f4f1ec}
 .dCall{margin-top:16px;height:58px;border-radius:999px;background:linear-gradient(135deg,var(--gold2),var(--gold));color:#1a1306;font:800 18px Manrope,sans-serif;display:flex;align-items:center;justify-content:center;gap:10px;box-shadow:0 16px 44px -14px rgba(201,161,90,.7)}
 .dCall svg{width:20px;height:20px}
 .dPhones{display:flex;justify-content:center;gap:18px;flex-wrap:wrap;margin-top:12px;font:600 14px Manrope,sans-serif;color:var(--muted)}
@@ -1341,6 +1354,7 @@ html.light .gRevBtn{border:1px solid #e3e3e3}
 <div id="drawer" aria-hidden="true"><div class="dIn">
   <a href="#home" class="dLink">Головна</a><a href="#catalog" class="dLink">Каталог</a><a href="#services" class="dLink">Послуги</a><a href="#about" class="dLink">Про нас</a><a href="#reviews" class="dLink">Відгуки</a><a href="#faq" class="dLink">Питання</a><a href="#blog" class="dLink">Блог</a><a href="#favs" class="dLink">Обране<span class="favD" id="favCntD"></span></a><a href="#contacts" class="dLink">Контакти</a>
   <div class="dRow"><button type="button" class="iconBtn themeBtn dTheme" id="dTheme" aria-label="Світла / темна тема"></button><a href="#contacts" data-lead class="dPill">Заявка</a><a href="https://t.me/+wmlpgPL8U2g3NDI6" target="_blank" rel="noopener" class="dPill dTg"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M9.8 15.6l-.4 5.3c.6 0 .8-.3 1.1-.6l2.7-2.5 5.5 4c1 .6 1.7.3 2-.9l3.6-16.8c.3-1.5-.6-2.1-1.6-1.7L1.6 10.3C.1 10.9.1 11.7 1.3 12.1l5.4 1.7L19.3 6c.6-.4 1.1-.2.7.2z"/></svg>Telegram</a></div>
+  <button type="button" class="dInstall" data-install hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="6.5" y="2.5" width="11" height="19" rx="2.5"/><path d="M12 7.5v6m-2.6-2.6L12 13.5l2.6-2.6M10.5 18.5h3"/></svg><span>Встановити додаток 4AUTO<small>Іконка на екрані телефона</small></span></button>
   <a href="tel:+380938892154" class="dCall"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M6.6 10.8a15.1 15.1 0 006.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1A17 17 0 013 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.3 0 .7-.2 1z"/></svg>Подзвонити</a>
   <div class="dPhones"><a href="tel:+380938892154">+38 (093) 889-21-54</a><a href="tel:+380678892154">+38 (067) 889-21-54</a></div>
 </div></div>
@@ -1840,6 +1854,12 @@ html.light .gRevBtn{border:1px solid #e3e3e3}
   </section>
 </main>
 
+<div class="iSheet" id="iSheet" aria-hidden="true"><div class="iBack" data-iclose></div><div class="iCard">
+  <button type="button" class="mX" data-iclose aria-label="Закрити">✕</button>
+  <img src="/icon-192.png" alt="" class="iIco"><h3>Додаток 4AUTO на телефон</h3><p>Іконка з'явиться на екрані — сайт відкриватиметься одним дотиком, як звичайний додаток.</p>
+  <ol id="iSteps"></ol>
+  <button type="button" class="btn btn-gold" data-iclose style="width:100%">Зрозуміло</button>
+</div></div>
 <div class="modal" id="leadModal" aria-hidden="true">
   <div class="mBack" data-close></div>
   <form class="mCard" id="leadForm" novalidate>
@@ -2763,6 +2783,23 @@ addEventListener('scroll',()=>nav.classList.toggle('scrolled',scrollY>40));
 let mHold=false;
 function closeMenu(){if(mHold)return;const d=document.getElementById('drawer');if(!d||!d.classList.contains('open'))return;d.classList.remove('open');d.setAttribute('aria-hidden','true');document.getElementById('drawerBg').classList.remove('open');document.getElementById('nav').classList.remove('mOpen');document.documentElement.classList.remove('dLock');const b=document.getElementById('burger');b.textContent='☰';b.setAttribute('aria-label','Меню')}
 function openMenu(){const d=document.getElementById('drawer'),n=document.getElementById('nav');document.documentElement.style.setProperty('--navH',n.getBoundingClientRect().bottom+'px');d.querySelectorAll('.dLink').forEach((a,i)=>a.style.transitionDelay=(40+i*28)+'ms');n.classList.add('mOpen');d.classList.add('open');d.setAttribute('aria-hidden','false');document.getElementById('drawerBg').classList.add('open');document.documentElement.classList.add('dLock');const b=document.getElementById('burger');b.textContent='✕';b.setAttribute('aria-label','Закрити меню')}
+
+/* ===== Встановлення як додаток ===== */
+(function(){let dp=null;const ua=navigator.userAgent,ios=/iphone|ipad|ipod/i.test(ua)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1),standalone=matchMedia('(display-mode: standalone)').matches||navigator.standalone===true;
+  const btns=()=>document.querySelectorAll('[data-install]');const show=v=>btns().forEach(b=>b.hidden=!v);
+  if(standalone){show(false);return}
+  const mobile=/android|iphone|ipad|ipod/i.test(ua)||ios;show(mobile);
+  addEventListener('beforeinstallprompt',e=>{e.preventDefault();dp=e;show(true)});
+  addEventListener('appinstalled',()=>{dp=null;show(false)});
+  const sh=document.getElementById('iSheet');const close=()=>{sh.classList.remove('open');sh.setAttribute('aria-hidden','true')};
+  sh.addEventListener('click',e=>{if(e.target.closest('[data-iclose]'))close()});
+  document.addEventListener('click',async e=>{if(!e.target.closest('[data-install]'))return;e.preventDefault();
+    if(dp){dp.prompt();try{const r=await dp.userChoice;if(r.outcome==='accepted')show(false)}catch(x){}dp=null;return}
+    const steps=ios?(/CriOS|FxiOS|EdgiOS/.test(ua)?['Відкрийте сайт у <b>Safari</b>','Натисніть «Поділитись» внизу екрана SHARE','Оберіть «На екран „Додому“» PLUS','Натисніть «Додати» — готово!']:['Натисніть «Поділитись» внизу екрана SHARE','Прокрутіть і оберіть «На екран „Додому“» PLUS','Натисніть «Додати» — готово!']):['Відкрийте меню браузера ⋮ (вгорі справа)','Оберіть «Додати на головний екран» або «Встановити додаток»','Підтвердіть — іконка 4AUTO з\'явиться на екрані'];
+    document.getElementById('iSteps').innerHTML=steps.map(t=>'<li><span>'+t.replace(' SHARE','</span>SHARE').replace(' PLUS','</span>PLUS')+(/SHARE|PLUS/.test(t)?'':'</span>')+'</li>').join('').replace(/SHARE/g,ISH).replace(/PLUS/g,IPL);
+    sh.classList.add('open');sh.setAttribute('aria-hidden','false')});
+  const ISH=`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12M8 7l4-4 4 4"/><path d="M6 11H5a1 1 0 0 0-1 1v8a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-8a1 1 0 0 0-1-1h-1"/></svg>`,IPL=`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><rect x="4" y="4" width="16" height="16" rx="4"/><path d="M12 8.5v7M8.5 12h7"/></svg>`;
+})();
 document.getElementById('burger').onclick=()=>document.getElementById('drawer').classList.contains('open')?closeMenu():openMenu();
 document.getElementById('drawerBg').onclick=closeMenu;
 document.addEventListener('keydown',e=>{if(e.key==='Escape')closeMenu()});
