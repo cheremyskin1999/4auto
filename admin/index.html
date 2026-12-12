@@ -521,6 +521,10 @@ html.light .mapLbl{background:rgba(255,255,255,.92)}html.light .mapLbl small{col
 .mTrust i{width:5px;height:5px;border-radius:50%;background:#55565c}
 .mCar{display:none;margin:-8px 0 18px;padding:12px 16px;border-radius:14px;background:rgba(179,34,46,.12);border:1px solid rgba(179,34,46,.35);color:var(--gold2);font-weight:700}
 .mCar.on{display:block}
+.mFilt{display:none;margin:-6px 0 18px;padding:12px 14px;border-radius:16px;background:rgba(201,161,90,.08);border:1px solid rgba(201,161,90,.3)}.mFilt.on{display:block}
+.mFilt b{display:block;font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--gold2);margin-bottom:8px}
+.mFilt div{display:flex;flex-wrap:wrap;gap:6px}.mFilt span{padding:6px 12px;border-radius:999px;background:#2a2b30;border:1px solid #3a3b40;font-weight:700;font-size:14px;color:var(--text)}
+html.light .mFilt span{background:#fff;border-color:#e2ded6}
 .mDone{display:none;text-align:center;padding:30px 0 10px}
 .mCard.done .mBody{display:none}.mCard.done .mDone{display:block}
 .mOk{width:76px;height:76px;margin:0 auto 20px;border-radius:50%;display:grid;place-items:center;font-size:34px;color:#fff;background:linear-gradient(135deg,var(--red2),var(--red));box-shadow:0 0 0 10px rgba(179,34,46,.15)}
@@ -1470,7 +1474,7 @@ html.light .gRevBtn{border:1px solid #e3e3e3}
           <label>Марка<select id="fBrand"><option value="">Всі марки</option></select></label>
           <label>Тип палива<select id="fFuel"><option value="">Будь-який</option><option value="дизель">Дизель</option><option value="бензин">Бензин</option><option value="гібрид">Гібрид</option><option value="електро">Електро</option><option value="газ/бензин">Газ / бензин</option></select></label>
           <label>КПП<select id="fGb"><option value="">Будь-яка</option><option value="auto">Автомат</option><option value="manual">Механіка</option></select></label>
-          <label>Ціна<select id="fPrice"><option value="">Будь-яка</option><option value="25000">до $25 000</option><option value="40000">до $40 000</option><option value="60000">до $60 000</option><option value="100000">до $100 000</option></select></label>
+          <label>Ціна<select id="fPrice"><option value="">Будь-яка</option><option value="10000">до $10 000</option><option value="15000">до $15 000</option><option value="20000">до $20 000</option><option value="25000">до $25 000</option><option value="40000">до $40 000</option><option value="60000">до $60 000</option><option value="100000">до $100 000</option></select></label>
           <label>Сортування<select id="fSort"><option value="new">Спочатку нові</option><option value="cheap">Дешевші</option><option value="exp">Дорожчі</option><option value="year">Новіші за роком</option></select></label>
         </div>
         <div class="chipsRow" id="chipsRow" hidden><span>Активні фільтри:</span><div id="chips"></div><button type="button" id="fReset">Скинути все</button></div>
@@ -1837,7 +1841,7 @@ html.light .gRevBtn{border:1px solid #e3e3e3}
     <div class="mBody">
       <h2>Заявка</h2>
       <p class="mSub">Залиште свої контакти — ми зателефонуємо та надішлемо прорахунок або підбірку авто.</p>
-      <div class="mCar" id="mCar"></div>
+      <div class="mCar" id="mCar"></div><div class="mFilt" id="mFilt"><b>Ваш пошук</b><div></div></div>
       <label>Як вас звати?<input name="name" required autocomplete="name" placeholder="Ваше ім'я"></label>
       <label>Телефон<input name="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="+380 __ ___ __ __"></label>
       <label>Коментар <small>(необов'язково)</small><textarea name="comment" rows="3" placeholder="Марка, модель, бюджет або будь-які побажання"></textarea></label>
@@ -2201,7 +2205,10 @@ async function handleForm(form,onOk){
 const modal=document.getElementById('leadModal'),leadForm=document.getElementById('leadForm');
 function openLead(model){
   leadForm.classList.remove('done');leadForm.querySelector('.fMsg').className='fMsg';
-  leadForm.elements.model.value=model||'';
+  const fl=currentPage()==='catalog'?catFilters():[];
+  leadForm.elements.model.value=[model,fl.length?'Пошук: '+fl.join(', '):''].filter(Boolean).join(' | ');
+  const mf=document.getElementById('mFilt');mf.classList.toggle('on',!!fl.length);mf.querySelector('div').innerHTML=fl.map(x=>`<span>${esc(x)}</span>`).join('');
+  const cm=leadForm.elements.comment,auto=fl.length?'Шукаю: '+fl.join(', '):'';if(!cm.value.trim()||cm.value===leadForm.dataset.auto)cm.value=auto;leadForm.dataset.auto=auto;
   const mc=document.getElementById('mCar');mc.textContent=model?(model.startsWith('Послуга')?model:'Авто: '+model):'';mc.classList.toggle('on',!!model);
   modal.classList.add('open');modal.setAttribute('aria-hidden','false');document.body.classList.add('lock');
   closeMenu();
@@ -2222,6 +2229,7 @@ try{catView=localStorage.getItem('4auto_view')||'grid'}catch(e){}
 const fG=document.getElementById('fGb');
 const isAutoGb=g=>g&&g!=='Механіка';
 let catLimit=24;
+function catFilters(){const o=[];if(fB.value)o.push(fB.value);if(fF.value)o.push(fF.options[fF.selectedIndex].text.toLowerCase());if(fG.value)o.push(fG.options[fG.selectedIndex].text.toLowerCase());if(fP.value)o.push(fP.options[fP.selectedIndex].text);if(catSt==='available')o.push('в наявності');if(catSt==='transit')o.push('в дорозі');return o.map(x=>x.replace(/(\d) (\d)/g,'$1\u00a0$2'))}
 function renderCatalog(keep){
   if(!keep)catLimit=24;
   const vis=CARS;
@@ -2238,7 +2246,7 @@ function renderCatalog(keep){
   document.querySelectorAll('.viewSw button').forEach(b=>b.classList.toggle('on',b.dataset.view===catView));
   const g=document.getElementById('catalogCars');g.className='cars '+catView;
   const more=document.getElementById('catMore');more.hidden=l.length<=catLimit;more.querySelector('i').textContent=l.length-Math.min(l.length,catLimit);
-  g.innerHTML=l.length?l.slice(0,catLimit).map(cardHTML).join(''):catSt==='sold'?'<div class="emptyBox"><h3>Тут з\'являться продані авто</h3><p>Позначайте авто як «Продано» в адмінці — вони збережуться тут як наше портфоліо.</p></div>':'<div class="emptyBox"><h3>Нічого не знайдено</h3><p>Спробуйте скинути фільтри або обрати інші параметри.</p><button class="btn btn-gold" id="showAll">Показати всі</button></div>';
+  g.innerHTML=l.length?l.slice(0,catLimit).map(cardHTML).join(''):catSt==='sold'?'<div class="emptyBox"><h3>Тут з\'являться продані авто</h3><p>Позначайте авто як «Продано» в адмінці — вони збережуться тут як наше портфоліо.</p></div>':'<div class="emptyBox"><h3>Нічого не знайдено</h3><p>Такого авто зараз немає — але ми підберемо його під ваш запит у Європі.</p><div style="display:flex;gap:10px;flex-wrap:wrap;justify-content:center"><a href="#contacts" class="btn btn-gold" data-lead data-order="Послуга: Підбір авто під запит">Підібрати під запит</a><button class="btn btn-ghost" id="showAll">Показати всі</button></div></div>';
   observe(g);
 }
 document.getElementById('filtToggle').onclick=()=>document.querySelector('.filtBox').classList.toggle('open');
