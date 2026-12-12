@@ -1063,7 +1063,14 @@ html.light .navSoc a:hover{color:#fff}
 .carPic.hasPhoto::after{z-index:1}
 .car .carPic.hasPhoto .pill,.car .carPic.hasPhoto .badge,.car .carPic.hasPhoto .phCnt,.car .carPic.hasPhoto .flag{z-index:2}
 .carPic .badge.sold{background:#2c2d33;color:#fff;border:1px solid rgba(255,255,255,.2)}
-.car:has(.badge.sold) .cImg{filter:grayscale(.55) brightness(.85)}
+.car:has(.badge.sold) .cImg{filter:grayscale(.35) brightness(.8)}
+.carPic{container-type:inline-size}
+.carPic .badge.sold{display:none}
+.soldOv{position:absolute;inset:0;z-index:3;display:grid;place-items:center;pointer-events:none;background:radial-gradient(ellipse at center,rgba(0,0,0,.28),rgba(0,0,0,0) 72%)}
+.soldOv span{font:800 clamp(15px,8.5cqw,40px)/1 Unbounded,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:#fff;padding:.42em .85em .42em 1em;border:2px solid rgba(255,255,255,.85);border-radius:.4em;background:rgba(179,34,46,.88);transform:rotate(-7deg);box-shadow:0 12px 30px rgba(0,0,0,.55);text-shadow:0 2px 6px rgba(0,0,0,.3)}
+.soldOv i{position:absolute;bottom:7%;left:50%;transform:translateX(-50%);width:clamp(56px,24cqw,120px);color:#fff;line-height:0;filter:drop-shadow(0 2px 6px rgba(0,0,0,.7))}
+.soldOv i svg{width:100%;height:auto;display:block}html.light .soldOv .logoSvg{color:#fff}
+.carPic:has(.soldOv) .yr,.carPic:has(.soldOv) .mk,.carPic:has(.soldOv) .md{opacity:0}
 .car:has(.badge.sold) .cPv s,.car:has(.badge.sold) .cSave{display:none!important}
 .car:has(.badge.sold) .cPv b{color:var(--muted)!important;text-decoration:line-through;text-decoration-thickness:1px}
 #catMoreBtn i{font-style:normal;opacity:.6;margin-left:4px}
@@ -1955,7 +1962,7 @@ const specList=c=>[c.y,c.km!=null&&c.km!==''?kmF(c.km)+' км':'',[c.eng,c.fuel]
 const ytId=u=>{const m=String(u||'').match(/(?:youtu\.be\/|youtube(?:-nocookie)?\.com\/(?:watch\?(?:.*&)?v=|embed\/|shorts\/|live\/|v\/))([\w-]{11})/);return m?m[1]:''};
 const ytShort=u=>/\/shorts\//.test(String(u||''));
 const thumbOf=u=>/^https?:/.test(u)&&/\.jpg$/.test(u)?u.replace(/\.jpg$/,'_t.jpg'):u;
-const picHTML=(c,big)=>`<div class="carPic${big?' bigPic':''}${c.photos&&c.photos[0]?' hasPhoto':''}">${c.photos&&c.photos[0]?`<img class="cImg" loading="lazy" decoding="async" alt="" src="${big?c.photos[0]:thumbOf(c.photos[0])}" onerror="if(this.src!=='${c.photos[0]}')this.src='${c.photos[0]}'">`:''}${c.status==='sold'?`<span class="badge sold">Продано</span>`:`<span class="pill ${c.status==='transit'?'transit':'available'}"><i></i>${c.status==='transit'?'В дорозі':'В наявності'}</span>`}${c.photos&&c.photos.length>1?`<span class="phCnt">📷 ${c.photos.length}</span>`:''}<div class="yr">${c.y}</div><div class="mk">${esc(c.mk)}</div><div class="md">${esc(c.md)}</div></div>`;
+const picHTML=(c,big)=>`<div class="carPic${big?' bigPic':''}${c.photos&&c.photos[0]?' hasPhoto':''}">${c.photos&&c.photos[0]?`<img class="cImg" loading="lazy" decoding="async" alt="" src="${big?c.photos[0]:thumbOf(c.photos[0])}" onerror="if(this.src!=='${c.photos[0]}')this.src='${c.photos[0]}'">`:''}${c.status==='sold'?`<span class="badge sold">Продано</span><div class="soldOv"><span>Продано</span><i>${(document.querySelector('nav .logo')||{}).innerHTML||'4AUTO'}</i></div>`:`<span class="pill ${c.status==='transit'?'transit':'available'}"><i></i>${c.status==='transit'?'В дорозі':'В наявності'}</span>`}${c.photos&&c.photos.length>1?`<span class="phCnt">📷 ${c.photos.length}</span>`:''}<div class="yr">${c.y}</div><div class="mk">${esc(c.mk)}</div><div class="md">${esc(c.md)}</div></div>`;
 const gbLbl=g=>g==='Механіка'?'Механіка':g?'Автомат'+(g!=='Автомат'?' ('+g+')':''):'';
 const autoDesc=c=>c.descr?c.descr.split('\n')[0]:`${c.mk} ${c.md} ${c.y} року — перевірена історія, ціна під ключ в Україні.`;
 const cardSpec=c=>[c.fuel&&c.fuel[0].toUpperCase()+c.fuel.slice(1),gbLbl(c.gb),c.y&&c.y+' р.',c.km!=null&&c.km!==''?kmF(c.km)+' км':'',c.hp?`${Math.round(c.hp*0.7355)} кВт (${c.hp} к.с.)`:'',c.dr].filter(Boolean);
